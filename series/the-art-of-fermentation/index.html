@@ -32,17 +32,22 @@ h2{font:800 26px var(--serif);margin:56px 0 18px}
 footer{border-top:1px solid var(--line);margin-top:70px;padding:24px 20px 40px;text-align:center;font-size:13px;color:var(--soft)}
 
 .crumb{padding:14px 0;font-size:14px;color:#b9c6bd}.crumb a{text-decoration:underline;text-underline-offset:3px}
-header h1.s{font-size:clamp(32px,6vw,60px)}
+header h1.s{font-size:clamp(30px,6vw,60px)}
 .intro{font-size:18px;max-width:680px;margin:34px 0 0}
 .ex{font-size:14px;color:var(--soft);margin-top:8px}
 .soon{border:1px dashed var(--line);padding:34px 20px;text-align:center;color:var(--soft);background:var(--broth)}
 .soon b{display:block;font:800 22px var(--serif);color:var(--ink);margin-bottom:6px}
-.series a{display:block}.series li:hover b{color:var(--tomato)}
-.series .n{font-size:12px;color:var(--tomato);font-weight:600;margin-top:4px;display:block}
+.series{grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:10px!important}
+.series a{display:block}
+.series .k{display:block;font:800 22px/1.2 var(--serif);color:var(--ink)}
+.series li:hover .k,.series li.on .k{color:var(--tomato)}
+.series li.on{border-top-color:var(--tomato)}
+.series .e{display:block;font-size:11px;font-weight:600;letter-spacing:.01em;color:var(--soft);margin-top:4px;line-height:1.35}
+.series .n{font-size:12px;color:var(--tomato);font-weight:600;margin-top:6px;display:block}
+@media(max-width:600px){.series{gap:6px!important}.series .k{font-size:16px}.series .e{display:none}.series .n{font-size:11px}}
 </style></head><body>
 <header><div class="wrap"><div class="crumb"><a href="/">KOREA MEETS THE WORLD</a> · 시리즈</div>
 <h1 class="s">THE ART OF FERMENTATION</h1><div class="sub">한국과 세계의 발효 전통</div></div></header>
-<main class="wrap"><p class="intro">시간과 미생물이 만드는 맛. 한국의 발효 음식과 세계의 발효 전통을 기후, 저장, 생활의 맥락에서 비교합니다.</p><p class="ex">다룰 예: 김치 vs. 사우어크라우트, 된장 vs. 미소</p>
+<main class="wrap"><h2 style="margin-top:28px">시리즈</h2><ul class="series"><li class=""><a href="/series/same-but-different/"><span class="k">비교</span><span class="e">SAME, BUT DIFFERENT</span><span class="n">기사 1편</span></a></li><li class="on"><a href="/series/the-art-of-fermentation/"><span class="k">발효</span><span class="e">THE ART OF FERMENTATION</span><span class="n">곧 공개</span></a></li><li class=""><a href="/series/ingredient-place-season/"><span class="k">재료·제철</span><span class="e">INGREDIENT, PLACE &amp; SEASON</span><span class="n">곧 공개</span></a></li><li class=""><a href="/series/around-the-home-table/"><span class="k">집밥</span><span class="e">AROUND THE HOME TABLE</span><span class="n">곧 공개</span></a></li></ul><p class="intro">시간과 미생물이 만드는 맛. 한국의 발효 음식과 세계의 발효 전통을 기후, 저장, 생활의 맥락에서 비교합니다.</p><p class="ex">다룰 예: 김치 vs. 사우어크라우트, 된장 vs. 미소</p>
 <h2>기사</h2><div class="soon"><b>곧 공개</b>이 시리즈의 첫 기사를 준비하고 있어요.</div>
-<h2>다른 시리즈</h2><ul class="series"><li><a href="/series/same-but-different/"><b>SAME, BUT DIFFERENT</b><span>한국 음식과 해외 음식 비교</span></a></li><li><a href="/series/one-ingredient-many-cultures/"><b>ONE INGREDIENT, MANY CULTURES</b><span>한 재료, 여러 문화</span></a></li><li><a href="/series/around-the-home-table/"><b>AROUND THE HOME TABLE</b><span>집밥과 가정 식문화</span></a></li><li><a href="/series/food-place-season/"><b>FOOD, PLACE &amp; SEASON</b><span>제철, 농업, 시장, 지역성</span></a></li></ul>
 </main><footer>KOREA MEETS THE WORLD · 편집장 Madame.K</footer></body></html>

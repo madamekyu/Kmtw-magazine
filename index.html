@@ -37,13 +37,19 @@ h2{font:800 26px var(--serif);margin:56px 0 18px}
 footer{border-top:1px solid var(--line);margin-top:70px;padding:24px 20px 40px;text-align:center;font-size:13px;color:var(--soft)}
 
 .crumb{padding:14px 0;font-size:14px;color:#b9c6bd}.crumb a{text-decoration:underline;text-underline-offset:3px}
-header h1.s{font-size:clamp(32px,6vw,60px)}
+header h1.s{font-size:clamp(30px,6vw,60px)}
 .intro{font-size:18px;max-width:680px;margin:34px 0 0}
 .ex{font-size:14px;color:var(--soft);margin-top:8px}
 .soon{border:1px dashed var(--line);padding:34px 20px;text-align:center;color:var(--soft);background:var(--broth)}
 .soon b{display:block;font:800 22px var(--serif);color:var(--ink);margin-bottom:6px}
-.series a{display:block}.series li:hover b{color:var(--tomato)}
-.series .n{font-size:12px;color:var(--tomato);font-weight:600;margin-top:4px;display:block}
+.series{grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:10px!important}
+.series a{display:block}
+.series .k{display:block;font:800 22px/1.2 var(--serif);color:var(--ink)}
+.series li:hover .k,.series li.on .k{color:var(--tomato)}
+.series li.on{border-top-color:var(--tomato)}
+.series .e{display:block;font-size:11px;font-weight:600;letter-spacing:.01em;color:var(--soft);margin-top:4px;line-height:1.35}
+.series .n{font-size:12px;color:var(--tomato);font-weight:600;margin-top:6px;display:block}
+@media(max-width:600px){.series{gap:6px!important}.series .k{font-size:16px}.series .e{display:none}.series .n{font-size:11px}}
 </style>
 </head>
 <body>
@@ -60,7 +66,7 @@ header h1.s{font-size:clamp(32px,6vw,60px)}
   <div class="tx"><div class="s">SAME, BUT DIFFERENT · Korea × Italy</div><h3>손으로 뜯는 반죽, 포크로 굴리는 반죽</h3><p>수제비와 감자 뇨끼. 반죽 조각을 삶는 두 음식이 왜 전혀 다른 식탁에 오르는가.</p><div class="m">편집장 · Madame.K · 2027년 1월 (예정)</div></div>
 </a>
 <h2>시리즈</h2>
-<ul class="series"><li><a href="/series/same-but-different/"><b>SAME, BUT DIFFERENT</b><span>한국 음식과 해외 음식 비교</span><span class="n">기사 1편</span></a></li><li><a href="/series/the-art-of-fermentation/"><b>THE ART OF FERMENTATION</b><span>한국과 세계의 발효 전통</span><span class="n">곧 공개</span></a></li><li><a href="/series/one-ingredient-many-cultures/"><b>ONE INGREDIENT, MANY CULTURES</b><span>한 재료, 여러 문화</span><span class="n">곧 공개</span></a></li><li><a href="/series/around-the-home-table/"><b>AROUND THE HOME TABLE</b><span>집밥과 가정 식문화</span><span class="n">곧 공개</span></a></li><li><a href="/series/food-place-season/"><b>FOOD, PLACE &amp; SEASON</b><span>제철, 농업, 시장, 지역성</span><span class="n">곧 공개</span></a></li></ul>
+<ul class="series"><li class=""><a href="/series/same-but-different/"><span class="k">비교</span><span class="e">SAME, BUT DIFFERENT</span><span class="n">기사 1편</span></a></li><li class=""><a href="/series/the-art-of-fermentation/"><span class="k">발효</span><span class="e">THE ART OF FERMENTATION</span><span class="n">곧 공개</span></a></li><li class=""><a href="/series/ingredient-place-season/"><span class="k">재료·제철</span><span class="e">INGREDIENT, PLACE &amp; SEASON</span><span class="n">곧 공개</span></a></li><li class=""><a href="/series/around-the-home-table/"><span class="k">집밥</span><span class="e">AROUND THE HOME TABLE</span><span class="n">곧 공개</span></a></li></ul>
 </main>
 <footer>KOREA MEETS THE WORLD · 편집장 Madame.K</footer>
 </body>
