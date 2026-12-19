@@ -303,16 +303,22 @@ header.mast::after{display:none}
 .ex{display:block;width:fit-content}
 .last p{font:700 clamp(21px,5.2vw,28px)/1.6 var(--sans);letter-spacing:-.01em}
 .rc .key{font:700 16px/1.5 var(--sans)}
-/* marker illustrations */
-.ill{display:block;overflow:visible}
-.ill.hero{width:min(100%,520px);margin:26px 0 -10px auto}
+
+/* brush-stroke accents (no drawn illustrations) */
+:root{--brush:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 1000 100%22 preserveAspectRatio=%22none%22%3E%3Cpath fill-rule=%22evenodd%22 d=%22M0 38 L17 37 L33 32 L50 23 L67 18 L83 14 L100 13 L117 10 L133 15 L150 15 L167 19 L183 18 L200 10 L217 12 L233 11 L250 15 L267 14 L283 10 L300 16 L317 12 L333 14 L350 17 L367 11 L383 14 L400 16 L417 19 L433 13 L450 11 L467 9 L483 17 L500 18 L517 16 L533 15 L550 17 L567 14 L583 10 L600 15 L617 17 L633 13 L650 9 L667 11 L683 10 L700 10 L717 13 L733 10 L750 14 L767 17 L783 12 L800 13 L817 19 L833 11 L850 11 L867 18 L883 15 L900 21 L917 30 L933 29 L950 33 L967 38 L983 41 L1000 39 L1000 63 L983 69 L967 72 L950 67 L933 75 L917 78 L900 79 L883 80 L867 81 L850 86 L833 83 L817 83 L800 90 L783 85 L767 90 L750 90 L733 85 L717 90 L700 83 L683 89 L667 82 L650 86 L633 88 L617 84 L600 91 L583 88 L567 88 L550 90 L533 86 L517 87 L500 84 L483 87 L467 88 L450 86 L433 89 L417 82 L400 84 L383 90 L367 87 L350 88 L333 84 L317 87 L300 85 L283 83 L267 82 L250 85 L233 87 L217 89 L200 82 L183 84 L167 81 L150 85 L133 90 L117 83 L100 89 L83 78 L67 78 L50 75 L33 70 L17 63 L0 61Z M834 28.4 L1005 26.7 L1005 31.0 L864 30.0Z M749 41.8 L1005 40.0 L1005 45.0 L779 44.0Z M747 54.0 L1005 53.5 L1005 56.7 L777 55.7Z M877 67.1 L1005 65.7 L1005 70.8 L907 69.8Z M-5 37.0 L61 37.0 L36 38.6 L-5 39.0Z M-5 59.5 L47 59.5 L22 61.1 L-5 61.5Z%22/%3E%3C/svg%3E");--brush2:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 1000 100%22 preserveAspectRatio=%22none%22%3E%3Cpath fill-rule=%22evenodd%22 d=%22M0 37 L17 37 L33 28 L50 30 L67 23 L83 13 L100 15 L117 17 L133 11 L150 19 L167 18 L183 9 L200 14 L217 19 L233 11 L250 10 L267 14 L283 12 L300 11 L317 18 L333 17 L350 19 L367 17 L383 15 L400 10 L417 17 L433 18 L450 13 L467 14 L483 19 L500 9 L517 16 L533 14 L550 15 L567 11 L583 15 L600 11 L617 12 L633 12 L650 12 L667 10 L683 17 L700 16 L717 18 L733 13 L750 19 L767 18 L783 13 L800 18 L817 10 L833 17 L850 17 L867 14 L883 19 L900 18 L917 30 L933 31 L950 29 L967 34 L983 32 L1000 43 L1000 67 L983 64 L967 71 L950 76 L933 74 L917 81 L900 77 L883 78 L867 81 L850 82 L833 86 L817 89 L800 83 L783 83 L767 86 L750 87 L733 91 L717 91 L700 88 L683 85 L667 89 L650 82 L633 87 L617 90 L600 83 L583 87 L567 87 L550 88 L533 86 L517 91 L500 82 L483 85 L467 85 L450 85 L433 90 L417 83 L400 86 L383 88 L367 89 L350 90 L333 83 L317 83 L300 81 L283 86 L267 87 L250 90 L233 89 L217 85 L200 82 L183 84 L167 87 L150 88 L133 81 L117 83 L100 82 L83 81 L67 76 L50 75 L33 74 L17 67 L0 66Z M828 31.5 L1005 31.9 L1005 34.9 L858 33.9Z M775 44.4 L1005 43.5 L1005 48.0 L805 47.0Z M722 57.1 L1005 58.9 L1005 60.9 L752 59.9Z M827 67.1 L1005 68.5 L1005 70.9 L857 69.9Z M-5 38.3 L55 38.3 L30 39.9 L-5 40.3Z M-5 59.6 L98 59.6 L73 61.2 L-5 61.6Z%22/%3E%3C/svg%3E")}
+main.wrap>h2{background:none;color:#111;transform:none;padding:4px 18px 2px 10px;position:relative;isolation:isolate}
+main.wrap>h2::before{content:"";position:absolute;inset:-6px -14px -4px -12px;background:var(--sc);-webkit-mask:var(--brush) center/100% 100% no-repeat;mask:var(--brush) center/100% 100% no-repeat;z-index:-1}
+body[data-s=sbd] main.wrap>h2{color:#fff}
+.sec h2,.src h2{position:relative;isolation:isolate;display:inline}
+.sec h2{background:linear-gradient(transparent,transparent);box-decoration-break:clone}
+.sec h2::after{content:"";display:block;height:16px;width:min(70%,320px);margin-top:10px;background:var(--sc);-webkit-mask:var(--brush2) left/100% 100% no-repeat;mask:var(--brush2) left/100% 100% no-repeat}
+.sec h2{display:block}
+.src h2{background:none;color:#111;padding:2px 14px;display:inline-block}
+.src h2::before{content:"";position:absolute;inset:-4px -10px;background:var(--mint);-webkit-mask:var(--brush) center/100% 100% no-repeat;mask:var(--brush) center/100% 100% no-repeat;z-index:-1}
+header .sub{display:inline-block;position:relative;isolation:isolate;padding:2px 14px 0 8px;color:#111}
+header .sub::before{content:"";position:absolute;inset:-6px -12px -4px -8px;background:#fff;-webkit-mask:var(--brush) center/100% 100% no-repeat;mask:var(--brush) center/100% 100% no-repeat;z-index:-1}
+.pull{transform:none}
 header::after{display:none}
-.ill.ico{width:46px;height:46px;margin:-2px 0 4px -4px}
-.ill.ico.big{position:absolute;right:-6px;top:-14px;width:clamp(110px,26vw,190px);height:auto;transform:rotate(6deg)}
-header h1.s{padding-right:clamp(90px,22vw,170px)}
-.ill.hero.foot{width:min(70%,300px);margin:0 auto 18px}
-footer .ill.hero.foot g{stroke:#fff}
-@media(max-width:600px){.ill.ico{width:34px;height:34px}}
 </style>
 </head>
 <body data-s="sbd">
@@ -462,6 +468,6 @@ footer .ill.hero.foot g{stroke:#fff}
   <p>이미지 · Madame.K</p>
 </section>
 
-<footer><svg class="ill hero foot" viewBox="0 0 400 220" role="img" aria-label="수제비 그릇과 뇨키 접시, 젓가락과 포크 드로잉"><defs><filter id="rhero"><feTurbulence type="fractalNoise" baseFrequency=".04" numOctaves="2" seed="28"/><feDisplacementMap in="SourceGraphic" scale="3.2"/></filter></defs><g filter="url(#rhero)" stroke="#111" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"><path d="M78 78 q-9 -12 0 -24 q9 -12 0 -24" fill="none" stroke-width="5"/><path d="M100 78 q-9 -12 0 -24 q9 -12 0 -24" fill="none" stroke-width="5"/><path d="M122 78 q-9 -12 0 -24 q9 -12 0 -24" fill="none" stroke-width="5"/><ellipse cx="100" cy="98" rx="70" ry="14" fill="#F3D9A8"/><path d="M66 94 q10 -10 22 -2 q-4 9 -22 2z M98 90 q14 -6 22 4 q-12 6 -22 -4z M126 98 q8 -8 18 0 q-8 7 -18 0z" fill="#FFF6E6" stroke-width="4"/><path d="M30.0 100 Q30.0 177.0 100 177.0 Q170.0 177.0 170.0 100 Z" fill="#F7F4EE"/><path d="M74.8 177.0 L72.0 187.0 L128.0 187.0 L125.2 177.0" fill="#F7F4EE"/><ellipse cx="300" cy="150" rx="92" ry="24" fill="#fff"/><ellipse cx="300" cy="146" rx="62" ry="14" fill="none" stroke-width="4"/><ellipse cx="268" cy="132" rx="15" ry="10" fill="#F6D58B" stroke-width="5"/><path d="M261 128 v8 M268 127 v10 M275 128 v8" stroke-width="3"/><ellipse cx="298" cy="126" rx="15" ry="10" fill="#F6D58B" stroke-width="5"/><path d="M291 122 v8 M298 121 v10 M305 122 v8" stroke-width="3"/><ellipse cx="328" cy="134" rx="15" ry="10" fill="#F6D58B" stroke-width="5"/><path d="M321 130 v8 M328 129 v10 M335 130 v8" stroke-width="3"/><ellipse cx="284" cy="146" rx="15" ry="10" fill="#F6D58B" stroke-width="5"/><path d="M277 142 v8 M284 141 v10 M291 142 v8" stroke-width="3"/><ellipse cx="316" cy="148" rx="15" ry="10" fill="#F6D58B" stroke-width="5"/><path d="M309 144 v8 M316 143 v10 M323 144 v8" stroke-width="3"/><path d="M336 112 q22 -22 34 -6 q-14 20 -34 6z" fill="#8ED9C0" stroke-width="5"/><path d="M340 112 l22 -10" stroke-width="3"/><path d="M182 40 L232 176" stroke-width="7"/><path d="M196 34 L240 172" stroke-width="7"/><path d="M258 30 L214 170" stroke-width="7"/><path d="M246 18 l-6 22 q-2 12 10 15 q12 3 16 -9 l6 -22 M256 21 l-5 18 M266 24 l-5 18" fill="none" stroke-width="5"/><path d="M218 60 l6 -16 l6 16 l16 2 l-12 10 l4 16 l-14 -9 l-14 9 l4 -16 l-12 -10z" fill="#8ED9C0" stroke-width="4"/></g></svg><b>KOREA MEETS THE WORLD</b><br>편집장 Madame.K<br>One food. Two cultures. A thousand stories.<br>테스트 샘플 · 발행 전 편집장 승인 필요</footer>
+<footer><b>KOREA MEETS THE WORLD</b><br>편집장 Madame.K<br>One food. Two cultures. A thousand stories.<br>테스트 샘플 · 발행 전 편집장 승인 필요</footer>
 </body>
 </html>
