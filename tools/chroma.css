@@ -146,3 +146,13 @@ header.mast::after{display:none}
 .ex{display:block;width:fit-content}
 .last p{font:700 clamp(21px,5.2vw,28px)/1.6 var(--sans);letter-spacing:-.01em}
 .rc .key{font:700 16px/1.5 var(--sans)}
+/* marker illustrations */
+.ill{display:block;overflow:visible}
+.ill.hero{width:min(100%,520px);margin:26px 0 -10px auto}
+header::after{display:none}
+.ill.ico{width:46px;height:46px;margin:-2px 0 4px -4px}
+.ill.ico.big{position:absolute;right:-6px;top:-14px;width:clamp(110px,26vw,190px);height:auto;transform:rotate(6deg)}
+header h1.s{padding-right:clamp(90px,22vw,170px)}
+.ill.hero.foot{width:min(70%,300px);margin:0 auto 18px}
+footer .ill.hero.foot g{stroke:#fff}
+@media(max-width:600px){.ill.ico{width:34px;height:34px}}
