@@ -25,7 +25,7 @@ def hero():
          # sujebi bowl: broth + torn dough
          '<ellipse cx="100" cy="98" rx="70" ry="14" fill="#F3D9A8"/>'
          '<path d="M66 94 q10 -10 22 -2 q-4 9 -22 2z M98 90 q14 -6 22 4 q-12 6 -22 -4z M126 98 q8 -8 18 0 q-8 7 -18 0z" fill="#FFF6E6" stroke-width="4"/>'
-         + bowl(100, 100, 140, R, B) +
+         + bowl(100, 100, 140, P, B) +
          # gnocchi plate
          '<ellipse cx="300" cy="150" rx="92" ry="24" fill="#fff"/><ellipse cx="300" cy="146" rx="62" ry="14" fill="none" stroke-width="4"/>'
          + ''.join(f'<ellipse cx="{x}" cy="{y}" rx="15" ry="10" fill="#F6D58B" stroke-width="5"/><path d="M{x-7} {y-4} v8 M{x} {y-5} v10 M{x+7} {y-4} v8" stroke-width="3"/>' for x, y in ((268,132),(298,126),(328,134),(284,146),(316,148)))
