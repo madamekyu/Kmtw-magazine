@@ -1,4 +1,4 @@
-"""KMTW house illustrations: chunky black marker lines, flat warm fills, friendly faces.
+"""KMTW house illustrations: bold rough black marker lines, flat palette fills. Graphic and grown-up: no faces.
 Original KMTW style. Used by apply_design.py."""
 K = '#111'
 R, C, M, B, P = '#E8412C', '#FF4FA0', '#8ED9C0', '#FFB3D1', '#F7F4EE'
@@ -9,6 +9,7 @@ def _svg(id_, vb, body, label, cls):
             f'<feDisplacementMap in="SourceGraphic" scale="3.2"/></filter></defs>'
             f'<g filter="url(#r{id_})" stroke="{K}" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">{body}</g></svg>')
 def face(x, y, s=1, cheek=B):
+    return ''
     return (f'<circle cx="{x-11*s}" cy="{y}" r="{3.2*s}" fill="{K}" stroke="none"/><circle cx="{x+11*s}" cy="{y}" r="{3.2*s}" fill="{K}" stroke="none"/>'
             f'<path d="M{x-7*s} {y+8*s} Q{x} {y+15*s} {x+7*s} {y+8*s}" fill="none" stroke-width="{4.5*s}"/>'
             f'<ellipse cx="{x-20*s}" cy="{y+8*s}" rx="{6*s}" ry="{3.5*s}" fill="{cheek}" stroke="none"/><ellipse cx="{x+20*s}" cy="{y+8*s}" rx="{6*s}" ry="{3.5*s}" fill="{cheek}" stroke="none"/>')
