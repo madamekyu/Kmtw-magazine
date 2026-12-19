@@ -1,7 +1,7 @@
 """Rebuild series pages and the home series row. Run from repo root: python3 tools/build_series.py"""
 import re, os, html, shutil
 SERIES = [
- ('same-but-different','SAME, BUT DIFFERENT','비교','한국 음식과 해외 음식 비교',
+ ('same-but-different','SAME, BUT DIFFERENT','비교','K-food 닮은꼴은 무엇?',
   '닮아 보이는 두 음식을 나란히 놓고, 재료와 조리법, 식감, 차리는 방식의 차이를 따라갑니다. 비슷하다고 해서 같은 데서 나왔다고 가정하지 않습니다.',
   '수제비 vs. 뇨끼, 만두 vs. 라비올리, 김치 vs. 사우어크라우트',
   [('001','/001-sujebi-gnocchi/','손으로 뜯는 반죽, 포크로 굴리는 반죽','수제비 vs. 감자 뇨끼 · Korea × Italy','2026년 12월 20일')]),
@@ -31,8 +31,7 @@ def page(s):
     ) or '<div class="soon"><b>곧 공개</b>이 시리즈의 첫 기사를 준비하고 있어요.</div>'
     return f'''<!DOCTYPE html>
 <html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{html.escape(name)} — KOREA MEETS THE WORLD</title><meta name="robots" content="noindex">
-<meta name="description" content="{html.escape(ko)}">
+<title>{html.escape(name)} — KOREA MEETS THE WORLD</title><meta name="description" content="{html.escape(ko)}">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Nanum+Myeongjo:wght@400;700;800&family=IBM+Plex+Sans+KR:wght@400;500;600&display=swap" rel="stylesheet">
 <style>{CSS}</style></head><body>
