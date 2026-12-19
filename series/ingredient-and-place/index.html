@@ -49,7 +49,7 @@ header h1.s{font-size:clamp(30px,6vw,60px)}
 <style id="design">/* KMTW "CHROMA TABLE" design layer — vivid, bold, a little kitsch.
    Injected into every page by tools/apply_design.py. Series colour comes from body[data-s]. */
 :root{color-scheme:light;
- --red:#E8412C;--cob:#2438D9;--mint:#8ED9C0;--blush:#F4B6C2;--blk:#111;--paper:#F7F4EE;
+ --red:#E8412C;--lemon:#EEFF41;--mint:#8ED9C0;--hot:#FF4FA0;--blk:#111;--paper:#F7F4EE;
  --bg:#F7F4EE;--ink:#111;--soft:#4a4a4a;--line:#111;--tomato:#E8412C;--broth:#fff;--kelp:#111;--kelp-ink:#fff;
  --sc:var(--red);--sc-ink:#fff;
  --disp:"Archivo","Arial Black",system-ui,sans-serif;
@@ -57,28 +57,28 @@ header h1.s{font-size:clamp(30px,6vw,60px)}
  --sans:"IBM Plex Sans KR","Apple SD Gothic Neo","Noto Sans KR",system-ui,sans-serif;
  --sh:6px 6px 0 #111}
 body[data-s=sbd]{--sc:var(--red);--sc-ink:#fff}
-body[data-s=sf]{--sc:var(--cob);--sc-ink:#fff}
+body[data-s=sf]{--sc:var(--lemon);--sc-ink:#111}
 body[data-s=ip]{--sc:var(--mint);--sc-ink:#111}
-body[data-s=ht]{--sc:var(--blush);--sc-ink:#111}
+body[data-s=ht]{--sc:var(--hot);--sc-ink:#111}
 body{background:var(--paper);color:var(--ink);font-family:var(--sans)}
 h1,h2,h3{font-family:var(--serif);font-weight:400;letter-spacing:-.01em}
 a{text-decoration-color:var(--sc)}
 ::selection{background:var(--mint);color:#111}
 
 /* ticker (home + series) */
-.tick{overflow:hidden;background:var(--blk);color:var(--mint);border-block:3px solid var(--blk);white-space:nowrap}
+.tick{overflow:hidden;background:var(--blk);color:var(--lemon);border-block:3px solid var(--blk);white-space:nowrap}
 .tick div{display:inline-block;padding:10px 0;font:900 15px/1 var(--disp);font-stretch:125%;letter-spacing:.04em;animation:tk 22s linear infinite}
-.tick span{margin:0 18px}.tick i{color:var(--blush);font-style:normal}
+.tick span{margin:0 18px}.tick i{color:var(--hot);font-style:normal}
 @keyframes tk{to{transform:translateX(-50%)}}
 @media(prefers-reduced-motion:reduce){.tick div{animation:none}}
 
 /* sticker */
-.stk{display:inline-block;background:var(--blush);color:#111;font:900 13px/1 var(--disp);letter-spacing:.06em;padding:8px 12px;border:3px solid #111;box-shadow:4px 4px 0 #111;transform:rotate(-6deg)}
+.stk{display:inline-block;background:var(--hot);color:#111;font:900 13px/1 var(--disp);letter-spacing:.06em;padding:8px 12px;border:3px solid #111;box-shadow:4px 4px 0 #111;transform:rotate(-6deg)}
 
 /* ---------- home & series header ---------- */
 header{background:var(--sc);color:var(--sc-ink);padding:34px 0 40px;border-bottom:3px solid #111;position:relative;overflow:hidden}
 header::after{content:"";position:absolute;right:-60px;top:-60px;width:220px;height:220px;border-radius:50%;background:var(--mint);border:3px solid #111;z-index:0}
-body[data-s=ip] header::after{background:var(--blush)}
+body[data-s=ip] header::after{background:var(--hot)}
 header .wrap{position:relative;z-index:1}
 header h1{font:900 clamp(46px,13vw,128px)/.86 var(--disp);font-stretch:125%;letter-spacing:-.035em;text-transform:uppercase;margin:0;text-shadow:5px 5px 0 #111;-webkit-text-stroke:2px #111;color:#fff}
 header h1.s{font-size:clamp(36px,10vw,96px)}
@@ -110,9 +110,9 @@ main.wrap>h2{display:inline-block;background:#111;color:#fff;padding:6px 14px 4p
 .series li{border:3px solid #111!important;padding:0;box-shadow:4px 4px 0 #111;transition:transform .15s}
 .series li a{display:block;padding:12px 10px 12px;min-height:112px;height:100%}
 .series li:nth-child(1){background:var(--red);color:#fff}
-.series li:nth-child(2){background:var(--cob);color:#fff}
+.series li:nth-child(2){background:var(--lemon);color:#111}
 .series li:nth-child(3){background:var(--mint);color:#111}
-.series li:nth-child(4){background:var(--blush);color:#111}
+.series li:nth-child(4){background:var(--hot);color:#111}
 .series .k,.series li:hover .k,.series li.on .k{font:400 22px/1.15 var(--serif);color:inherit}
 .series .e{color:inherit;opacity:.9;font:800 10px/1.25 var(--disp);letter-spacing:.03em;margin-top:6px}
 .series .n{color:inherit;font:900 11px/1 var(--disp);margin-top:10px;display:inline-block;background:#111;color:#fff;padding:4px 6px}
@@ -141,7 +141,7 @@ footer b{font:900 22px/1 var(--disp);font-stretch:125%;color:var(--mint);letter-
 .ph.dk .pl{font:400 22px var(--serif);color:#fff}.ph.dk .fn{color:#fff;opacity:.9}
 .cover .tag{background:#111;color:#fff;border:0;border-radius:0;font:900 11px/1 var(--disp);letter-spacing:.06em;padding:7px 9px}
 .cover .tag.r{background:#fff;color:#111;border:2px solid #111}
-.vs{width:84px;height:84px;background:var(--cob);color:#fff;font:900 30px/1 var(--disp);font-stretch:125%;border:3px solid #111;box-shadow:5px 5px 0 #111;clip-path:polygon(50% 0,61% 18%,82% 8%,80% 31%,100% 38%,86% 56%,98% 75%,76% 78%,70% 100%,50% 88%,30% 100%,24% 78%,2% 75%,14% 56%,0 38%,20% 31%,18% 8%,39% 18%);border:0;box-shadow:none;transform:translate(-50%,-50%) rotate(-8deg)}
+.vs{width:84px;height:84px;background:var(--hot);color:#fff;font:900 30px/1 var(--disp);font-stretch:125%;border:3px solid #111;box-shadow:5px 5px 0 #111;clip-path:polygon(50% 0,61% 18%,82% 8%,80% 31%,100% 38%,86% 56%,98% 75%,76% 78%,70% 100%,50% 88%,30% 100%,24% 78%,2% 75%,14% 56%,0 38%,20% 31%,18% 8%,39% 18%);border:0;box-shadow:none;transform:translate(-50%,-50%) rotate(-8deg)}
 .title .series{display:inline-block;background:var(--mint);color:#111;font:900 11px/1 var(--disp);letter-spacing:.06em;padding:7px 9px;border:2px solid #111;opacity:1}
 .title h1{font:400 clamp(38px,9vw,92px)/1.02 var(--serif);text-shadow:4px 4px 0 #111}
 .title h1 em{color:var(--mint)}
@@ -159,35 +159,35 @@ footer b{font:900 22px/1 var(--disp);font-stretch:125%;color:var(--mint);letter-
 .crow{border-bottom:2px solid #111}.crow:last-child{border-bottom:0}
 .crow .k{color:#111;font-weight:700}
 .chead{font:400 22px var(--serif)}
-.chead .kr{color:var(--red)}.chead .it{color:var(--cob)}
+.chead .kr{color:var(--red)}.chead .it{color:var(--hot)}
 .ph{background:#fff;border:3px solid #111;color:#111}
 .ph .pl{font:400 18px var(--serif)}
-.ph .fn{color:var(--cob);font-weight:700}
+.ph .fn{color:var(--hot);font-weight:700}
 .pair figure:first-child .ph{background:#FFE3DD}.pair figure:last-child .ph{background:#DDF4EC}
 figcaption{color:#333}figcaption b{color:#111}
-.band{background:var(--cob);color:#fff;border-block:3px solid #111}
+.band{background:#111;color:#fff;border-block:3px solid #111}
 .band .kicker{color:#fff}.band .kicker i{background:var(--mint);color:#111!important}
-.band .soft{color:#e5ebff}
+.band .soft{color:#ddd}
 .tl{border-left:3px solid #fff}
 .tl .y{font:900 18px var(--disp);color:var(--mint)}
 .lanes .lk::before,.tl li.k::before{background:var(--mint);border:2px solid #111}
-.lanes .li::before,.tl li.i::before{background:var(--blush);border:2px solid #111}
-.tl li.k .c{color:var(--mint)}.tl li.i .c{color:var(--blush)}
+.lanes .li::before,.tl li.i::before{background:var(--hot);border:2px solid #111}
+.tl li.k .c{color:var(--mint)}.tl li.i .c{color:var(--hot)}
 .alert{border:3px solid #111;background:#fff;color:#111;box-shadow:var(--sh)}
 .alert b{color:var(--red)}
 .v{border:2px solid #111;border-radius:0}
-.v.ok{background:var(--mint);color:#111}.v.chk{background:var(--mint);color:#111}.v.no{background:var(--blush);color:#111}
+.v.ok{background:var(--mint);color:#111}.v.chk{background:var(--mint);color:#111}.v.no{background:var(--hot);color:#111}
 .band .v.int{border-color:#fff}
 .rc{border:3px solid #111;background:#fff;box-shadow:var(--sh)}
 .recipes .rc:nth-child(2){background:#F3FBF8}
 .rc h3{font:400 26px var(--serif)}
 .rc .key{background:var(--sc);color:var(--sc-ink);border:2px solid #111;padding:8px 10px;font-weight:700}
 .rc h4{font:900 12px/1 var(--disp);letter-spacing:.06em}
-.last{background:var(--blush);color:#111;border-block:3px solid #111}
+.last{background:var(--hot);color:#111;border-block:3px solid #111}
 .last .kicker{color:#111}.last .kicker i{background:var(--red);color:#fff!important}
 .last p{font:400 clamp(24px,6vw,34px)/1.45 var(--serif);color:#111}
 .src h2{display:inline-block;background:#111;color:#fff;padding:4px 12px}
-.src a.u{text-decoration-color:var(--cob);text-decoration-thickness:2px}
+.src a.u{text-decoration-color:var(--hot);text-decoration-thickness:2px}
 .note{background:#fff;border:2px dashed #111;padding:8px 10px;color:#111}
 header.mast{background:#fff;color:#111;padding:14px 20px;overflow:visible}
 header.mast::after{display:none}
@@ -207,8 +207,8 @@ footer .ill.hero.foot g{stroke:#fff}
 </style>
 </head><body data-s="ip">
 <header><div class="wrap"><div class="crumb"><a href="/">KOREA MEETS THE WORLD</a> · 시리즈</div>
-<h1 class="s">INGREDIENT &amp; PLACE</h1><div class="sub">한 재료가 나는 곳</div><svg class="ill ico big" viewBox="0 0 120 120" role="img" aria-label="재료·지역: 마늘"><defs><filter id="riip"><feTurbulence type="fractalNoise" baseFrequency=".04" numOctaves="2" seed="21"/><feDisplacementMap in="SourceGraphic" scale="3.2"/></filter></defs><g filter="url(#riip)" stroke="#111" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"><path d="M60 22 C54 36 26 48 26 72 C26 94 42 104 60 104 C78 104 94 94 94 72 C94 48 66 36 60 22Z" fill="#FFF6E6"/><path d="M60 26 C52 50 50 80 56 102 M60 26 C68 50 70 80 64 102" fill="none" stroke-width="4"/><path d="M58 22 l-2 -12 M62 22 l3 -12" /><circle cx="53.4" cy="70" r="1.92" fill="#111" stroke="none"/><circle cx="66.6" cy="70" r="1.92" fill="#111" stroke="none"/><path d="M55.8 74.8 Q60 79.0 64.2 74.8" fill="none" stroke-width="2.6999999999999997"/><ellipse cx="48.0" cy="74.8" rx="3.5999999999999996" ry="2.1" fill="#F4B6C2" stroke="none"/><ellipse cx="72.0" cy="74.8" rx="3.5999999999999996" ry="2.1" fill="#F4B6C2" stroke="none"/></g></svg></div></header>
+<h1 class="s">INGREDIENT &amp; PLACE</h1><div class="sub">한 재료가 나는 곳</div><svg class="ill ico big" viewBox="0 0 120 120" role="img" aria-label="재료·지역: 마늘"><defs><filter id="riip"><feTurbulence type="fractalNoise" baseFrequency=".04" numOctaves="2" seed="21"/><feDisplacementMap in="SourceGraphic" scale="3.2"/></filter></defs><g filter="url(#riip)" stroke="#111" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"><path d="M60 22 C54 36 26 48 26 72 C26 94 42 104 60 104 C78 104 94 94 94 72 C94 48 66 36 60 22Z" fill="#FFF6E6"/><path d="M60 26 C52 50 50 80 56 102 M60 26 C68 50 70 80 64 102" fill="none" stroke-width="4"/><path d="M58 22 l-2 -12 M62 22 l3 -12" /><circle cx="53.4" cy="70" r="1.92" fill="#111" stroke="none"/><circle cx="66.6" cy="70" r="1.92" fill="#111" stroke="none"/><path d="M55.8 74.8 Q60 79.0 64.2 74.8" fill="none" stroke-width="2.6999999999999997"/><ellipse cx="48.0" cy="74.8" rx="3.5999999999999996" ry="2.1" fill="#FFB3D1" stroke="none"/><ellipse cx="72.0" cy="74.8" rx="3.5999999999999996" ry="2.1" fill="#FFB3D1" stroke="none"/></g></svg></div></header>
 <div class="tick" aria-hidden="true"><div><span>ONE FOOD</span><i>★</i><span>TWO CULTURES</span><i>★</i><span>A THOUSAND STORIES</span><i>★</i><span>KOREA MEETS THE WORLD</span><i>★</i><span>ONE FOOD</span><i>★</i><span>TWO CULTURES</span><i>★</i><span>A THOUSAND STORIES</span><i>★</i><span>KOREA MEETS THE WORLD</span><i>★</i><span>ONE FOOD</span><i>★</i><span>TWO CULTURES</span><i>★</i><span>A THOUSAND STORIES</span><i>★</i><span>KOREA MEETS THE WORLD</span><i>★</i><span>ONE FOOD</span><i>★</i><span>TWO CULTURES</span><i>★</i><span>A THOUSAND STORIES</span><i>★</i><span>KOREA MEETS THE WORLD</span><i>★</i></div></div>
-<main class="wrap"><h2 style="margin-top:28px">시리즈</h2><ul class="series"><li class=""><a href="/series/same-but-different/"><svg class="ill ico" viewBox="0 0 120 120" role="img" aria-label="비교: 그릇과 접시"><defs><filter id="risbd"><feTurbulence type="fractalNoise" baseFrequency=".04" numOctaves="2" seed="28"/><feDisplacementMap in="SourceGraphic" scale="3.2"/></filter></defs><g filter="url(#risbd)" stroke="#111" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"><path d="M14.0 56 Q14.0 86.80000000000001 42 86.80000000000001 Q70.0 86.80000000000001 70.0 56 Z" fill="#E8412C"/><path d="M31.92 86.80000000000001 L30.799999999999997 96.80000000000001 L53.2 96.80000000000001 L52.08 86.80000000000001" fill="#E8412C"/><circle cx="37.89333333333333" cy="69.86" r="1.1946666666666668" fill="#111" stroke="none"/><circle cx="46.10666666666667" cy="69.86" r="1.1946666666666668" fill="#111" stroke="none"/><path d="M39.38666666666667 72.84666666666666 Q42 75.46 44.61333333333333 72.84666666666666" fill="none" stroke-width="1.6800000000000002"/><ellipse cx="34.53333333333333" cy="72.84666666666666" rx="2.24" ry="1.3066666666666666" fill="#F4B6C2" stroke="none"/><ellipse cx="49.46666666666667" cy="72.84666666666666" rx="2.24" ry="1.3066666666666666" fill="#F4B6C2" stroke="none"/><ellipse cx="88" cy="82" rx="26" ry="9" fill="#fff"/><ellipse cx="88" cy="74" rx="12" ry="7" fill="#F6D58B" stroke-width="5"/></g></svg><span class="k">비교</span><span class="e">SAME, BUT DIFFERENT</span><span class="n">기사 1편</span></a></li><li class=""><a href="/series/seasons-and-feasts/"><svg class="ill ico" viewBox="0 0 120 120" role="img" aria-label="시즌·명절: 웃는 보름달과 별"><defs><filter id="risf"><feTurbulence type="fractalNoise" baseFrequency=".04" numOctaves="2" seed="21"/><feDisplacementMap in="SourceGraphic" scale="3.2"/></filter></defs><g filter="url(#risf)" stroke="#111" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"><circle cx="54" cy="62" r="34" fill="#F6D58B"/><circle cx="45.75" cy="60" r="2.4000000000000004" fill="#111" stroke="none"/><circle cx="62.25" cy="60" r="2.4000000000000004" fill="#111" stroke="none"/><path d="M48.75 66.0 Q54 71.25 59.25 66.0" fill="none" stroke-width="3.375"/><ellipse cx="39.0" cy="66.0" rx="4.5" ry="2.625" fill="#F4B6C2" stroke="none"/><ellipse cx="69.0" cy="66.0" rx="4.5" ry="2.625" fill="#F4B6C2" stroke="none"/><path d="M96 18 l5 12 l13 1 l-10 8 l3 13 l-11 -7 l-11 7 l3 -13 l-10 -8 l13 -1z" fill="#8ED9C0" stroke-width="4"/></g></svg><span class="k">시즌·명절</span><span class="e">SEASONS &amp; FEASTS</span><span class="n">곧 공개</span></a></li><li class="on"><a href="/series/ingredient-and-place/"><svg class="ill ico" viewBox="0 0 120 120" role="img" aria-label="재료·지역: 마늘"><defs><filter id="riip"><feTurbulence type="fractalNoise" baseFrequency=".04" numOctaves="2" seed="21"/><feDisplacementMap in="SourceGraphic" scale="3.2"/></filter></defs><g filter="url(#riip)" stroke="#111" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"><path d="M60 22 C54 36 26 48 26 72 C26 94 42 104 60 104 C78 104 94 94 94 72 C94 48 66 36 60 22Z" fill="#FFF6E6"/><path d="M60 26 C52 50 50 80 56 102 M60 26 C68 50 70 80 64 102" fill="none" stroke-width="4"/><path d="M58 22 l-2 -12 M62 22 l3 -12" /><circle cx="53.4" cy="70" r="1.92" fill="#111" stroke="none"/><circle cx="66.6" cy="70" r="1.92" fill="#111" stroke="none"/><path d="M55.8 74.8 Q60 79.0 64.2 74.8" fill="none" stroke-width="2.6999999999999997"/><ellipse cx="48.0" cy="74.8" rx="3.5999999999999996" ry="2.1" fill="#F4B6C2" stroke="none"/><ellipse cx="72.0" cy="74.8" rx="3.5999999999999996" ry="2.1" fill="#F4B6C2" stroke="none"/></g></svg><span class="k">재료·지역</span><span class="e">INGREDIENT &amp; PLACE</span><span class="n">곧 공개</span></a></li><li class=""><a href="/series/around-the-home-table/"><svg class="ill ico" viewBox="0 0 120 120" role="img" aria-label="집밥: 밥 한 공기와 수저"><defs><filter id="riht"><feTurbulence type="fractalNoise" baseFrequency=".04" numOctaves="2" seed="21"/><feDisplacementMap in="SourceGraphic" scale="3.2"/></filter></defs><g filter="url(#riht)" stroke="#111" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"><path d="M24 56 Q24 34 60 34 Q96 34 96 56 Z" fill="#fff"/><path d="M22.0 56 Q22.0 97.80000000000001 60 97.80000000000001 Q98.0 97.80000000000001 98.0 56 Z" fill="#2438D9"/><path d="M46.32 97.80000000000001 L44.8 107.80000000000001 L75.2 107.80000000000001 L73.68 97.80000000000001" fill="#2438D9"/><circle cx="54.42666666666666" cy="74.81" r="1.6213333333333335" fill="#111" stroke="none"/><circle cx="65.57333333333334" cy="74.81" r="1.6213333333333335" fill="#111" stroke="none"/><path d="M56.45333333333333 78.86333333333333 Q60 82.41 63.54666666666667 78.86333333333333" fill="none" stroke-width="2.2800000000000002"/><ellipse cx="49.86666666666667" cy="78.86333333333333" rx="3.04" ry="1.7733333333333334" fill="#F4B6C2" stroke="none"/><ellipse cx="70.13333333333334" cy="78.86333333333333" rx="3.04" ry="1.7733333333333334" fill="#F4B6C2" stroke="none"/><path d="M100 14 L84 60" stroke-width="5"/><ellipse cx="104" cy="12" rx="7" ry="9" fill="#fff" stroke-width="4"/></g></svg><span class="k">집밥</span><span class="e">AROUND THE HOME TABLE</span><span class="n">곧 공개</span></a></li></ul><p class="intro">쌀, 콩, 감자, 메밀. 하나의 재료가 어디서 나고, 지역마다 어떻게 다른 음식이 되는지 추적합니다. 농업과 기후, 시장이 만드는 지역의 맛을 함께 살핍니다.</p><p class="ex">다룰 예: 쌀, 메밀, 콩, 감자, 지역 시장</p>
+<main class="wrap"><h2 style="margin-top:28px">시리즈</h2><ul class="series"><li class=""><a href="/series/same-but-different/"><svg class="ill ico" viewBox="0 0 120 120" role="img" aria-label="비교: 그릇과 접시"><defs><filter id="risbd"><feTurbulence type="fractalNoise" baseFrequency=".04" numOctaves="2" seed="28"/><feDisplacementMap in="SourceGraphic" scale="3.2"/></filter></defs><g filter="url(#risbd)" stroke="#111" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"><path d="M14.0 56 Q14.0 86.80000000000001 42 86.80000000000001 Q70.0 86.80000000000001 70.0 56 Z" fill="#E8412C"/><path d="M31.92 86.80000000000001 L30.799999999999997 96.80000000000001 L53.2 96.80000000000001 L52.08 86.80000000000001" fill="#E8412C"/><circle cx="37.89333333333333" cy="69.86" r="1.1946666666666668" fill="#111" stroke="none"/><circle cx="46.10666666666667" cy="69.86" r="1.1946666666666668" fill="#111" stroke="none"/><path d="M39.38666666666667 72.84666666666666 Q42 75.46 44.61333333333333 72.84666666666666" fill="none" stroke-width="1.6800000000000002"/><ellipse cx="34.53333333333333" cy="72.84666666666666" rx="2.24" ry="1.3066666666666666" fill="#FFB3D1" stroke="none"/><ellipse cx="49.46666666666667" cy="72.84666666666666" rx="2.24" ry="1.3066666666666666" fill="#FFB3D1" stroke="none"/><ellipse cx="88" cy="82" rx="26" ry="9" fill="#fff"/><ellipse cx="88" cy="74" rx="12" ry="7" fill="#F6D58B" stroke-width="5"/></g></svg><span class="k">비교</span><span class="e">SAME, BUT DIFFERENT</span><span class="n">기사 1편</span></a></li><li class=""><a href="/series/seasons-and-feasts/"><svg class="ill ico" viewBox="0 0 120 120" role="img" aria-label="시즌·명절: 웃는 보름달과 별"><defs><filter id="risf"><feTurbulence type="fractalNoise" baseFrequency=".04" numOctaves="2" seed="21"/><feDisplacementMap in="SourceGraphic" scale="3.2"/></filter></defs><g filter="url(#risf)" stroke="#111" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"><circle cx="54" cy="62" r="34" fill="#EEFF41"/><circle cx="45.75" cy="60" r="2.4000000000000004" fill="#111" stroke="none"/><circle cx="62.25" cy="60" r="2.4000000000000004" fill="#111" stroke="none"/><path d="M48.75 66.0 Q54 71.25 59.25 66.0" fill="none" stroke-width="3.375"/><ellipse cx="39.0" cy="66.0" rx="4.5" ry="2.625" fill="#FFB3D1" stroke="none"/><ellipse cx="69.0" cy="66.0" rx="4.5" ry="2.625" fill="#FFB3D1" stroke="none"/><path d="M96 18 l5 12 l13 1 l-10 8 l3 13 l-11 -7 l-11 7 l3 -13 l-10 -8 l13 -1z" fill="#8ED9C0" stroke-width="4"/></g></svg><span class="k">시즌·명절</span><span class="e">SEASONS &amp; FEASTS</span><span class="n">곧 공개</span></a></li><li class="on"><a href="/series/ingredient-and-place/"><svg class="ill ico" viewBox="0 0 120 120" role="img" aria-label="재료·지역: 마늘"><defs><filter id="riip"><feTurbulence type="fractalNoise" baseFrequency=".04" numOctaves="2" seed="21"/><feDisplacementMap in="SourceGraphic" scale="3.2"/></filter></defs><g filter="url(#riip)" stroke="#111" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"><path d="M60 22 C54 36 26 48 26 72 C26 94 42 104 60 104 C78 104 94 94 94 72 C94 48 66 36 60 22Z" fill="#FFF6E6"/><path d="M60 26 C52 50 50 80 56 102 M60 26 C68 50 70 80 64 102" fill="none" stroke-width="4"/><path d="M58 22 l-2 -12 M62 22 l3 -12" /><circle cx="53.4" cy="70" r="1.92" fill="#111" stroke="none"/><circle cx="66.6" cy="70" r="1.92" fill="#111" stroke="none"/><path d="M55.8 74.8 Q60 79.0 64.2 74.8" fill="none" stroke-width="2.6999999999999997"/><ellipse cx="48.0" cy="74.8" rx="3.5999999999999996" ry="2.1" fill="#FFB3D1" stroke="none"/><ellipse cx="72.0" cy="74.8" rx="3.5999999999999996" ry="2.1" fill="#FFB3D1" stroke="none"/></g></svg><span class="k">재료·지역</span><span class="e">INGREDIENT &amp; PLACE</span><span class="n">곧 공개</span></a></li><li class=""><a href="/series/around-the-home-table/"><svg class="ill ico" viewBox="0 0 120 120" role="img" aria-label="집밥: 밥 한 공기와 수저"><defs><filter id="riht"><feTurbulence type="fractalNoise" baseFrequency=".04" numOctaves="2" seed="21"/><feDisplacementMap in="SourceGraphic" scale="3.2"/></filter></defs><g filter="url(#riht)" stroke="#111" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"><path d="M24 56 Q24 34 60 34 Q96 34 96 56 Z" fill="#fff"/><path d="M22.0 56 Q22.0 97.80000000000001 60 97.80000000000001 Q98.0 97.80000000000001 98.0 56 Z" fill="#FF4FA0"/><path d="M46.32 97.80000000000001 L44.8 107.80000000000001 L75.2 107.80000000000001 L73.68 97.80000000000001" fill="#FF4FA0"/><circle cx="54.42666666666666" cy="74.81" r="1.6213333333333335" fill="#111" stroke="none"/><circle cx="65.57333333333334" cy="74.81" r="1.6213333333333335" fill="#111" stroke="none"/><path d="M56.45333333333333 78.86333333333333 Q60 82.41 63.54666666666667 78.86333333333333" fill="none" stroke-width="2.2800000000000002"/><ellipse cx="49.86666666666667" cy="78.86333333333333" rx="3.04" ry="1.7733333333333334" fill="#FFB3D1" stroke="none"/><ellipse cx="70.13333333333334" cy="78.86333333333333" rx="3.04" ry="1.7733333333333334" fill="#FFB3D1" stroke="none"/><path d="M100 14 L84 60" stroke-width="5"/><ellipse cx="104" cy="12" rx="7" ry="9" fill="#fff" stroke-width="4"/></g></svg><span class="k">집밥</span><span class="e">AROUND THE HOME TABLE</span><span class="n">곧 공개</span></a></li></ul><p class="intro">쌀, 콩, 감자, 메밀. 하나의 재료가 어디서 나고, 지역마다 어떻게 다른 음식이 되는지 추적합니다. 농업과 기후, 시장이 만드는 지역의 맛을 함께 살핍니다.</p><p class="ex">다룰 예: 쌀, 메밀, 콩, 감자, 지역 시장</p>
 <h2>기사</h2><div class="soon"><b>곧 공개</b>이 시리즈의 첫 기사를 준비하고 있어요.</div>
 </main><footer>KOREA MEETS THE WORLD · 편집장 Madame.K</footer></body></html>
