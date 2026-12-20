@@ -98,7 +98,7 @@ body[data-s=sbd] main.wrap>h2{color:var(--ink)}
 .card .ph{display:grid;grid-template-columns:1fr 1fr;gap:12px;background:none;border:0;min-height:0;padding:8px 6px 4px}
 .card .ph span{display:none}
 .card .ph img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;border:7px solid #fff;box-shadow:var(--print);background:#fff}
-.card .ph img:first-of-type{transform:rotate(-2.2deg)}.card .ph img:last-of-type{transform:rotate(1.6deg) translateY(10px)}
+.card .ph figure{margin:0;position:relative}.card .ph figure.kr img{transform:rotate(-2.2deg)}.card .ph figure.xx img{transform:rotate(1.6deg) translateY(10px)}
 .card .tx{padding:0}
 .card .s{background:none;border:0;padding:0;color:var(--soft);font:600 11px/1.4 var(--sans);letter-spacing:.1em;text-transform:uppercase}
 .card h3{font:900 clamp(28px,7.6vw,46px)/1.12 var(--serif);letter-spacing:-.035em;margin:8px 0 10px}
@@ -199,6 +199,38 @@ figcaption{border:0;font:500 12px/1.5 var(--sans);color:var(--soft);padding-top:
 .pair img{height:auto!important}
 .cover{grid-template-rows:auto!important;padding-bottom:26px!important}
 .cover .cr{white-space:normal;overflow:visible}
+
+/* table setting: Korean sujeo beside the Korean dish, Western fork and knife beside the other */
+.card .ph,.cover{column-gap:0!important;grid-template-columns:1fr 1fr!important}
+.card .ph figure,.cover figure{position:relative}
+.card .ph figure img,.cover figure img{position:relative;z-index:1}
+.card .ph figure:first-child,.cover figure:first-of-type{margin-right:50px!important}
+.card .ph figure:nth-child(2),.cover figure:nth-of-type(2){margin-left:0!important;margin-right:38px!important}
+.card .ph figure:first-child::after,.cover figure:first-of-type::before,
+.card .ph figure:nth-child(2)::before,.card .ph figure:nth-child(2)::after,.cover figure:nth-of-type(2)::before,.cover figure:nth-of-type(2)::after{
+  content:"";display:block!important;position:absolute;inset:auto;z-index:5;pointer-events:none;background:center top/contain no-repeat;
+  filter:drop-shadow(3px 5px 3px rgba(40,10,0,.35)) drop-shadow(1px 1px 1px rgba(0,0,0,.25))}
+.card .ph figure:first-child::after,.cover figure:first-of-type::before{right:-46px;top:2%;width:42px;height:104%;background-image:url(/images/props/sujeo-kr.png);transform:rotate(3deg)}
+.card .ph figure:nth-child(2)::before,.cover figure:nth-of-type(2)::before{right:-22px;top:6%;width:18px;height:100%;background-image:url(/images/props/fork.png);transform:rotate(-1.5deg)}
+.card .ph figure:nth-child(2)::after,.cover figure:nth-of-type(2)::after{right:-40px;top:3%;width:16px;height:104%;background-image:url(/images/props/knife.png);transform:rotate(2deg)}
+@media(min-width:760px){.card .ph figure:first-child,.cover figure:first-of-type{margin-right:80px!important}
+ .card .ph figure:nth-child(2),.cover figure:nth-of-type(2){margin-right:64px!important}
+ .card .ph figure:first-child::after,.cover figure:first-of-type::before{right:-72px;width:62px}
+ .card .ph figure:nth-child(2)::before,.cover figure:nth-of-type(2)::before{right:-34px;width:26px}
+ .card .ph figure:nth-child(2)::after,.cover figure:nth-of-type(2)::after{right:-62px;width:24px}}
+.cover .vs{left:calc(50% - 26px)!important;top:clamp(190px,54vw,600px)!important;bottom:auto!important;width:50px!important;height:50px!important}
+@media(min-width:760px){
+ .cover{max-width:860px;margin-left:auto!important;margin-right:auto!important}
+ .cover figure:first-of-type{margin-right:120px!important}.cover figure:nth-of-type(2){margin-right:96px!important}
+ .cover figure:first-of-type::before{right:-112px;width:96px}
+ .cover figure:nth-of-type(2)::before{right:-44px;width:40px}
+ .cover figure:nth-of-type(2)::after{right:-90px;width:36px}
+ .card .ph figure:first-child{margin-right:96px!important}.card .ph figure:nth-child(2){margin-right:80px!important}
+ .card .ph figure:first-child::after{right:-90px;width:80px}
+ .card .ph figure:nth-child(2)::before{right:-38px;width:34px}
+ .card .ph figure:nth-child(2)::after{right:-76px;width:30px}
+ .cover .vs{top:440px!important;left:calc(50% - 57px)!important}
+ .cover .cr{margin-top:12px!important}}
 </style>
 </head><body data-s="ip">
 <div class="paper">
