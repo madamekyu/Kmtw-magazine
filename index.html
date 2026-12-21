@@ -235,6 +235,20 @@ figcaption{border:0;font:500 12px/1.5 var(--sans);color:var(--soft);padding-top:
 /* comparison-table icons (one-line ink, EIC 2026-12-21) */
 .compare .ico{display:block;width:44px;height:44px;margin:2px 0 8px;opacity:.9}
 @media(min-width:760px){.compare .ico{width:52px;height:52px}}
+/* podcast (EIC 2026-12-21) */
+.podbox{margin:22px 0 0;padding:16px 0 0;border-top:4px double var(--rule)}
+.podk{display:flex;justify-content:space-between;align-items:baseline;gap:10px;font:700 11px/1.2 var(--sans);letter-spacing:.14em}
+.podk b{background:var(--sc,#c8382a);color:#fff;padding:5px 8px 4px}.podk span{font-weight:600;letter-spacing:.04em;color:var(--soft)}
+.podt{font:400 17px/1.6 var(--serif);margin:12px 0 12px}
+.pod{margin:0}.pod video{display:block;width:100%;height:auto;background:#111;border:1px solid var(--ink);box-shadow:4px 5px 0 rgba(0,0,0,.12)}
+.pod figcaption{font:500 11.5px/1.4 var(--sans);color:var(--soft);margin-top:8px}
+.podcard{display:block;position:relative;border:1px solid var(--ink);background:#fff;box-shadow:4px 5px 0 rgba(0,0,0,.12)}
+.podcard img{display:block;width:100%;height:auto}
+.podcard .play{position:absolute;left:50%;top:28%;transform:translate(-50%,-50%);width:58px;height:58px;border-radius:50%;background:var(--sc,#c8382a);color:#fff;display:grid;place-items:center;font-size:22px;padding-left:4px;box-shadow:0 3px 10px rgba(0,0,0,.25)}
+.podcard .tx{padding:14px 16px 16px}
+.podcard .s{font:600 11px/1.4 var(--sans);letter-spacing:.1em;color:var(--soft)}
+.podcard h3{font:900 clamp(24px,6.4vw,34px)/1.15 var(--serif);letter-spacing:-.03em;margin:6px 0 6px}
+.podcard p{font:400 15.5px/1.6 var(--serif);margin:0;color:#2a2926}
 </style>
 </head>
 <body data-s="sbd">
@@ -250,6 +264,8 @@ figcaption{border:0;font:500 12px/1.5 var(--sans);color:var(--soft);padding-top:
   <div class="ph"><figure class="kr"><img src="/images/KMTW-001_cover-kr.jpg" alt="A bowl of sujebi" width="1200" height="1500"><b class="lbl">Sujebi <i>Korea</i></b></figure><figure class="xx"><img src="/images/KMTW-001_cover-it.jpg" alt="A bowl of potato gnocchi" width="1280" height="1600"><b class="lbl">Gnocchi <i>Italy</i></b></figure></div>
   <div class="tx"><div class="s">SAME, BUT DIFFERENT · Korea × Italy</div><h3>Torn by hand, rolled off a fork</h3><p>Sujebi and potato gnocchi. Both are boiled pieces of dough, so why do they end up on such different tables?</p><div class="m">Editor-in-Chief · Madame.K · December 20, 2026</div></div>
 </a>
+<h2>Podcast</h2>
+<a class="podcard" href="/001-sujebi-gnocchi/#podcast"><img src="/media/KMTW-001_podcast-poster.jpg" alt="Podcast episode 01: Sujebi vs. Gnocchi" width="1280" height="720" loading="lazy"><span class="play" aria-hidden="true">▶</span><div class="tx"><div class="s">THE PODCAST · EPISODE 01</div><h3>Listen: Sujebi vs. Gnocchi</h3><p>The story in 3½ minutes, with Madame.K and Hoony. Host voices are AI-generated.</p></div></a>
 <h2>Series</h2>
 <ul class="series"><li class=""><a href="/series/same-but-different/"><span class="k">Compare</span><span class="e">SAME, BUT DIFFERENT</span><span class="n">1 story</span></a></li><li class=""><a href="/series/seasons-and-feasts/"><span class="k">Seasons</span><span class="e">SEASONS &amp; FEASTS</span><span class="n">Coming soon</span></a></li><li class=""><a href="/series/ingredient-and-place/"><span class="k">Ingredient</span><span class="e">INGREDIENT &amp; PLACE</span><span class="n">Coming soon</span></a></li><li class=""><a href="/series/around-the-home-table/"><span class="k">Home</span><span class="e">AROUND THE HOME TABLE</span><span class="n">Coming soon</span></a></li></ul>
 </main>
