@@ -17,6 +17,7 @@ After adding or editing a page, run `python3 tools/apply_design.py`. It applies 
 - Home button at the top and end of every article and series page.
 - Instagram button at the top and end of every page; a "Send a DM" button on every page.
 - "Join the conversation on Instagram" after The Last Bite in every article. It opens the article's own post, set in `tools/instagram.json`; until that is set it opens the profile.
+- Label every AI-made picture "AI-generated image" next to it, in English. Never present one as a documentary photo.
 
 ## Publishing a new article
 
