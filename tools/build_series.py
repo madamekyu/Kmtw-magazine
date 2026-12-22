@@ -1,10 +1,14 @@
-"""Rebuild series pages and the home series row. Run from repo root: python3 tools/build_series.py"""
+"""Rebuild series pages, the home "Latest" story and the home series row. Run from repo root: python3 tools/build_series.py
+Each article is a dict in SERIES. The highest number becomes the Latest story on the home page.
+Cover photos are read from images/KMTW-<no>_cover-<country code>.jpg (4:5), Korea first."""
 import re, os, html, shutil
 SERIES = [
  ('same-but-different','SAME, BUT DIFFERENT','Compare','K-food and its look-alikes',
   'We set two look-alike dishes side by side and follow the differences in ingredients, technique, texture and the way they are served. Looking alike is never taken as proof of a shared origin.',
   'Sujebi vs. gnocchi, mandu vs. ravioli, kimchi vs. sauerkraut',
-  [('001','/001-sujebi-gnocchi/','Torn by hand, rolled off a fork','Sujebi vs. potato gnocchi · Korea × Italy','December 20, 2026')]),
+  [dict(no='001', url='/001-sujebi-gnocchi/', title='Torn by hand, rolled off a fork', foods='Sujebi vs. potato gnocchi', countries='Korea × Italy', date='December 20, 2026',
+        summary='Sujebi and potato gnocchi. Both are boiled pieces of dough, so why do they end up on such different tables?',
+        pair=[('kr', 'Sujebi', 'Korea', 'A bowl of sujebi'), ('it', 'Gnocchi', 'Italy', 'A bowl of potato gnocchi')])]),
  ('seasons-and-feasts','SEASONS & FEASTS','Seasons','Same day, different tables',
   'Christmas, New Year, harvest, midsummer. What do people in Korea and around the world eat at the same time of year? We set the seasonal and holiday tables of different countries side by side.',
   'Christmas food, Seollal vs. New Year dishes around the world, Chuseok and harvest foods, Boknal and summer food',[]),
@@ -22,12 +26,25 @@ def ul(cur=None):
         f'<li class="{"on" if s[0]==cur else ""}"><a href="/series/{s[0]}/"><span class="k">{s[2]}</span>'
         f'<span class="e">{html.escape(s[1])}</span><span class="n">{str(len(s[6]))+(" story" if len(s[6])==1 else " stories") if s[6] else "Coming soon"}</span></a></li>'
         for s in SERIES) + '</ul>'
+def prints(a):
+    """The two cover photos lying side by side, each labelled with dish and country."""
+    return '<div class="ph">' + ''.join(
+        f'<figure class="{side}"><img src="/images/KMTW-{a["no"]}_cover-{cc}.jpg" alt="{html.escape(alt)}" width="1200" height="1500"><b class="lbl">{html.escape(dish)} <i>{html.escape(land)}</i></b></figure>'
+        for side, (cc, dish, land, alt) in zip(('kr', 'xx'), a['pair'])) + '</div>'
+def meta(a):
+    return f'<div class="m">Editor-in-Chief · Madame.K · {a["date"]}</div>'
+ARROW = 'Read the story <span class="ar" aria-hidden="true">→</span>'
+def latest():
+    """Home lead story. One "Read the story" button only, above the photos (EIC 2026-12-22)."""
+    a, name = max(((a, s[1]) for s in SERIES for a in s[6]), key=lambda x: x[0]['no'])
+    return (f'<h2>Latest<a class="cta top" href="{a["url"]}">{ARROW}</a></h2>\n<a class="card" href="{a["url"]}">\n  {prints(a)}\n'
+            f'  <div class="tx"><div class="s">{html.escape(name)} · {html.escape(a["countries"])}</div><h3>{html.escape(a["title"])}</h3><p>{html.escape(a["summary"])}</p>{meta(a)}</div>\n</a>')
 def page(s):
     slug, name, short, ko, intro, ex, arts = s
     body = ''.join(
-        f'<a class="card" href="{u}" style="margin-bottom:16px"><div class="ph"><figure class="kr"><img src="/images/KMTW-001_cover-kr.jpg" alt="A bowl of sujebi" width="1200" height="1500"><b class="lbl">Sujebi <i>Korea</i></b></figure><figure class="xx"><img src="/images/KMTW-001_cover-it.jpg" alt="A bowl of potato gnocchi" width="1280" height="1600"><b class="lbl">Gnocchi <i>Italy</i></b></figure></div>'
-        f'<div class="tx"><div class="s">{n} · {html.escape(sub)}</div><h3>{html.escape(t)}</h3><span class="cta">Read the story <span class="ar" aria-hidden="true">→</span></span>'
-        f'<div class="m">Editor-in-Chief · Madame.K · {d}</div></div></a>' for n, u, t, sub, d in arts
+        f'<a class="card" href="{a["url"]}" style="margin-bottom:16px">{prints(a)}'
+        f'<div class="tx"><div class="s">{a["no"]} · {html.escape(a["foods"])} · {html.escape(a["countries"])}</div><h3>{html.escape(a["title"])}</h3><span class="cta">{ARROW}</span>'
+        f'{meta(a)}</div></a>' for a in arts
     ) or '<div class="soon"><b>Coming soon</b>The first story in this series is in the works.</div>'
     return f'''<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
@@ -43,4 +60,7 @@ def page(s):
 if os.path.isdir('series'): shutil.rmtree('series')
 for s in SERIES:
     os.makedirs(f'series/{s[0]}'); open(f'series/{s[0]}/index.html', 'w').write(page(s))
-open('index.html', 'w').write(re.sub(r'<ul class="series">.*?</ul>', ul(), home, flags=re.S))
+home = re.sub(r'<ul class="series">.*?</ul>', lambda m: ul(), home, flags=re.S)
+home, n = re.subn(r'<h2>Latest.*?</h2>\s*<a class="card".*?</a>', lambda m: latest(), home, count=1, flags=re.S)
+assert n == 1, 'Latest story not found in index.html'
+open('index.html', 'w').write(home)
