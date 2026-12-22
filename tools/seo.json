@@ -1,0 +1,41 @@
+{
+  "site": "https://kmtw-magazine.vercel.app",
+  "name": "KOREA MEETS THE WORLD",
+  "google_verification": "",
+  "pages": {
+    "/": {
+      "title": "KOREA MEETS THE WORLD: Korean Food and Its Look-Alikes",
+      "description": "A digital food culture magazine that sets Korean dishes beside their look-alikes around the world: the history, ingredients, techniques and recipes behind them.",
+      "image": "/images/share/001-sujebi-gnocchi.jpg"
+    },
+    "/001-sujebi-gnocchi/": {
+      "title": "Sujebi vs. Gnocchi: Korean and Italian Dough Compared",
+      "description": "Korean sujebi and Italian potato gnocchi are both boiled pieces of dough. See how their dough, texture and history differ, with a recipe for each.",
+      "modified": "2026-12-21",
+      "image": "/images/share/001-sujebi-gnocchi.jpg",
+      "card": {
+        "left": ["/images/KMTW-001_cover-kr.jpg", "Sujebi", "Korea"],
+        "right": ["/images/KMTW-001_cover-it.jpg", "Gnocchi", "Italy"],
+        "color": "#E8412C",
+        "credit": "Photos: 방신애, Amy Aletheia Cahill · CC BY-SA 4.0 · cropped"
+      }
+    },
+    "/series/same-but-different/": {
+      "title": "SAME, BUT DIFFERENT: Korean Food vs. Its Look-Alikes",
+      "image": "/images/share/001-sujebi-gnocchi.jpg",
+      "description": "Two look-alike dishes side by side, one Korean and one from elsewhere. We compare their ingredients, technique, texture and the way they are served."
+    },
+    "/series/seasons-and-feasts/": {
+      "title": "SEASONS & FEASTS: Holiday Food in Korea and the World",
+      "description": "Christmas, New Year, harvest, midsummer: what people in Korea and around the world eat at the same time of year, set side by side."
+    },
+    "/series/ingredient-and-place/": {
+      "title": "INGREDIENT & PLACE: One Ingredient Across Cultures",
+      "description": "Rice, soybeans, potatoes, buckwheat. We follow one ingredient to where it grows, and see how farming, climate and markets shape the local taste."
+    },
+    "/series/around-the-home-table/": {
+      "title": "AROUND THE HOME TABLE: Everyday Korean and World Cooking",
+      "description": "Not the restaurant table, but the one at home: how everyday meals and family cooking come together in Korea and elsewhere."
+    }
+  }
+}
