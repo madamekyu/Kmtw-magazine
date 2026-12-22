@@ -255,6 +255,15 @@ figcaption{border:0;font:500 12px/1.5 var(--sans);color:var(--soft);padding-top:
 .card:focus-visible,.cta:focus-visible{outline:3px solid var(--ink);outline-offset:4px}
 @media(min-width:760px){.card .cta{display:inline-flex}}
 @media(prefers-reduced-motion:reduce){.cta,.cta .ar{transition:none}}
+/* way back to the front page, on every page except home (EIC 2026-12-22) */
+.tohome{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 15px 0 12px;box-sizing:border-box;background:#fff;color:var(--ink);border:1.5px solid var(--ink);box-shadow:2px 3px 0 var(--ink);
+ font:700 12px/1 var(--sans);letter-spacing:.08em;text-transform:uppercase;text-decoration:none;transition:transform .15s,box-shadow .15s}
+.tohome span{font-size:17px;line-height:.7}
+.tohome:hover{transform:translate(2px,2px);box-shadow:0 1px 0 var(--ink)}
+.tohome:focus-visible{outline:3px solid var(--ink);outline-offset:4px}
+.homebar{padding-top:16px}.homebar.end{padding-top:36px;text-align:center}
+.homebar.end .tohome{background:var(--sc)}
+@media(prefers-reduced-motion:reduce){.tohome{transition:none}}
 </style>
 </head>
 <body data-s="sbd">
@@ -268,7 +277,7 @@ figcaption{border:0;font:500 12px/1.5 var(--sans);color:var(--soft);padding-top:
 <h2>Latest<a class="cta top" href="/001-sujebi-gnocchi/">Read the story <span class="ar" aria-hidden="true">→</span></a></h2>
 <a class="card" href="/001-sujebi-gnocchi/">
   <div class="ph"><figure class="kr"><img src="/images/KMTW-001_cover-kr.jpg" alt="A bowl of sujebi" width="1200" height="1500"><b class="lbl">Sujebi <i>Korea</i></b></figure><figure class="xx"><img src="/images/KMTW-001_cover-it.jpg" alt="A bowl of potato gnocchi" width="1280" height="1600"><b class="lbl">Gnocchi <i>Italy</i></b></figure></div>
-  <div class="tx"><div class="s">SAME, BUT DIFFERENT · Korea × Italy</div><h3>Torn by hand, rolled off a fork</h3><p>Sujebi and potato gnocchi. Both are boiled pieces of dough, so why do they end up on such different tables?</p><span class="cta">Read the story <span class="ar" aria-hidden="true">→</span></span><div class="m">Editor-in-Chief · Madame.K · December 20, 2026</div></div>
+  <div class="tx"><div class="s">SAME, BUT DIFFERENT · Korea × Italy</div><h3>Torn by hand, rolled off a fork</h3><p>Sujebi and potato gnocchi. Both are boiled pieces of dough, so why do they end up on such different tables?</p><div class="m">Editor-in-Chief · Madame.K · December 20, 2026</div></div>
 </a>
 <h2>Podcast</h2>
 <a class="podcard" href="/001-sujebi-gnocchi/#podcast"><img src="/media/KMTW-001_podcast-poster.jpg" alt="Podcast episode 01: Sujebi vs. Gnocchi" width="1280" height="720" loading="lazy"><span class="play" aria-hidden="true">▶</span><div class="tx"><div class="s">THE PODCAST · EPISODE 01</div><h3>Listen: Sujebi vs. Gnocchi</h3><p>The story in 3½ minutes, with Madame.K and Hoony. Host voices are AI-generated.</p></div></a>

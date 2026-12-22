@@ -249,12 +249,23 @@ figcaption{border:0;font:500 12px/1.5 var(--sans);color:var(--soft);padding-top:
 .card:focus-visible,.cta:focus-visible{outline:3px solid var(--ink);outline-offset:4px}
 @media(min-width:760px){.card .cta{display:inline-flex}}
 @media(prefers-reduced-motion:reduce){.cta,.cta .ar{transition:none}}
+/* way back to the front page, on every page except home (EIC 2026-12-22) */
+.tohome{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 15px 0 12px;box-sizing:border-box;background:#fff;color:var(--ink);border:1.5px solid var(--ink);box-shadow:2px 3px 0 var(--ink);
+ font:700 12px/1 var(--sans);letter-spacing:.08em;text-transform:uppercase;text-decoration:none;transition:transform .15s,box-shadow .15s}
+.tohome span{font-size:17px;line-height:.7}
+.tohome:hover{transform:translate(2px,2px);box-shadow:0 1px 0 var(--ink)}
+.tohome:focus-visible{outline:3px solid var(--ink);outline-offset:4px}
+.homebar{padding-top:16px}.homebar.end{padding-top:36px;text-align:center}
+.homebar.end .tohome{background:var(--sc)}
+@media(prefers-reduced-motion:reduce){.tohome{transition:none}}
 </style>
 </head><body data-s="ip">
 <div class="paper">
+<nav class="homebar" aria-label="Home"><a class="tohome" href="/"><span aria-hidden="true">←</span> Home</a></nav>
 <header><div class="wrap"><div class="crumb"><a href="/">KOREA MEETS THE WORLD</a> · Series</div>
 <h1 class="s">INGREDIENT &amp; PLACE</h1><div class="sub">Where one ingredient grows</div></div></header>
 <main class="wrap"><h2 style="margin-top:28px">Series</h2><ul class="series"><li class=""><a href="/series/same-but-different/"><span class="k">Compare</span><span class="e">SAME, BUT DIFFERENT</span><span class="n">1 story</span></a></li><li class=""><a href="/series/seasons-and-feasts/"><span class="k">Seasons</span><span class="e">SEASONS &amp; FEASTS</span><span class="n">Coming soon</span></a></li><li class="on"><a href="/series/ingredient-and-place/"><span class="k">Ingredient</span><span class="e">INGREDIENT &amp; PLACE</span><span class="n">Coming soon</span></a></li><li class=""><a href="/series/around-the-home-table/"><span class="k">Home</span><span class="e">AROUND THE HOME TABLE</span><span class="n">Coming soon</span></a></li></ul><p class="intro">Rice, soybeans, potatoes, buckwheat. We follow one ingredient to where it grows and see how it becomes different dishes from region to region, along with the farming, climate and markets that shape a local taste.</p><p class="ex">Coming up: Rice, buckwheat, soybeans, potatoes, local markets</p>
 <h2>Stories</h2><div class="soon"><b>Coming soon</b>The first story in this series is in the works.</div>
-</main><footer>KOREA MEETS THE WORLD · Editor-in-Chief Madame.K</footer></div><!--/paper-->
+</main><nav class="homebar end" aria-label="Back to the front page"><a class="tohome" href="/"><span aria-hidden="true">←</span> Back to the front page</a></nav>
+<footer>KOREA MEETS THE WORLD · Editor-in-Chief Madame.K</footer></div><!--/paper-->
 </body></html>

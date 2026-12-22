@@ -201,3 +201,12 @@ figcaption{border:0;font:500 12px/1.5 var(--sans);color:var(--soft);padding-top:
 .card:focus-visible,.cta:focus-visible{outline:3px solid var(--ink);outline-offset:4px}
 @media(min-width:760px){.card .cta{display:inline-flex}}
 @media(prefers-reduced-motion:reduce){.cta,.cta .ar{transition:none}}
+/* way back to the front page, on every page except home (EIC 2026-12-22) */
+.tohome{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 15px 0 12px;box-sizing:border-box;background:#fff;color:var(--ink);border:1.5px solid var(--ink);box-shadow:2px 3px 0 var(--ink);
+ font:700 12px/1 var(--sans);letter-spacing:.08em;text-transform:uppercase;text-decoration:none;transition:transform .15s,box-shadow .15s}
+.tohome span{font-size:17px;line-height:.7}
+.tohome:hover{transform:translate(2px,2px);box-shadow:0 1px 0 var(--ink)}
+.tohome:focus-visible{outline:3px solid var(--ink);outline-offset:4px}
+.homebar{padding-top:16px}.homebar.end{padding-top:36px;text-align:center}
+.homebar.end .tohome{background:var(--sc)}
+@media(prefers-reduced-motion:reduce){.tohome{transition:none}}
