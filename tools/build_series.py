@@ -26,7 +26,7 @@ def page(s):
     slug, name, short, ko, intro, ex, arts = s
     body = ''.join(
         f'<a class="card" href="{u}" style="margin-bottom:16px"><div class="ph"><span>KR</span><span>WORLD</span></div>'
-        f'<div class="tx"><div class="s">{n} · {html.escape(sub)}</div><h3>{html.escape(t)}</h3>'
+        f'<div class="tx"><div class="s">{n} · {html.escape(sub)}</div><h3>{html.escape(t)}</h3><span class="cta">Read the story <span class="ar" aria-hidden="true">→</span></span>'
         f'<div class="m">Editor-in-Chief · Madame.K · {d}</div></div></a>' for n, u, t, sub, d in arts
     ) or '<div class="soon"><b>Coming soon</b>The first story in this series is in the works.</div>'
     return f'''<!DOCTYPE html>

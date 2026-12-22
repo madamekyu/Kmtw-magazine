@@ -243,12 +243,24 @@ figcaption{border:0;font:500 12px/1.5 var(--sans);color:var(--soft);padding-top:
 .podcard .s{font:600 11px/1.4 var(--sans);letter-spacing:.1em;color:var(--soft)}
 .podcard h3{font:900 clamp(24px,6.4vw,34px)/1.15 var(--serif);letter-spacing:-.03em;margin:6px 0 6px}
 .podcard p{font:400 15.5px/1.6 var(--serif);margin:0;color:#2a2926}
+/* click cue on story cards (EIC 2026-12-22) */
+.cta{display:flex;align-items:center;justify-content:space-between;gap:14px;margin:18px 0 4px;padding:14px 16px;background:var(--sc);color:var(--ink);border:1.5px solid var(--ink);
+ box-shadow:3px 4px 0 var(--ink);font:700 14px/1 var(--sans);letter-spacing:.1em;text-transform:uppercase;transition:transform .15s,box-shadow .15s}
+.cta .ar{font-size:20px;line-height:.7;transition:transform .15s}
+.cta.top{margin:-10px 0 -2px auto;padding:9px 11px;font-size:12px;letter-spacing:.06em;gap:8px;box-shadow:2px 3px 0 var(--ink);white-space:nowrap;position:relative}
+.cta.top .ar{font-size:16px}
+.cta.top::after{content:"";position:absolute;inset:-8px}
+.card:hover .cta,.cta.top:hover{transform:translate(2px,2px);box-shadow:1px 2px 0 var(--ink)}
+.card:hover .cta .ar,.cta.top:hover .ar{transform:translateX(4px)}
+.card:focus-visible,.cta:focus-visible{outline:3px solid var(--ink);outline-offset:4px}
+@media(min-width:760px){.card .cta{display:inline-flex}}
+@media(prefers-reduced-motion:reduce){.cta,.cta .ar{transition:none}}
 </style>
 </head><body data-s="sbd">
 <div class="paper">
 <header><div class="wrap"><div class="crumb"><a href="/">KOREA MEETS THE WORLD</a> · Series</div>
 <h1 class="s">SAME, BUT DIFFERENT</h1><div class="sub">K-food and its look-alikes</div></div></header>
 <main class="wrap"><h2 style="margin-top:28px">Series</h2><ul class="series"><li class="on"><a href="/series/same-but-different/"><span class="k">Compare</span><span class="e">SAME, BUT DIFFERENT</span><span class="n">1 story</span></a></li><li class=""><a href="/series/seasons-and-feasts/"><span class="k">Seasons</span><span class="e">SEASONS &amp; FEASTS</span><span class="n">Coming soon</span></a></li><li class=""><a href="/series/ingredient-and-place/"><span class="k">Ingredient</span><span class="e">INGREDIENT &amp; PLACE</span><span class="n">Coming soon</span></a></li><li class=""><a href="/series/around-the-home-table/"><span class="k">Home</span><span class="e">AROUND THE HOME TABLE</span><span class="n">Coming soon</span></a></li></ul><p class="intro">We set two look-alike dishes side by side and follow the differences in ingredients, technique, texture and the way they are served. Looking alike is never taken as proof of a shared origin.</p><p class="ex">Coming up: Sujebi vs. gnocchi, mandu vs. ravioli, kimchi vs. sauerkraut</p>
-<h2>Stories</h2><a class="card" href="/001-sujebi-gnocchi/" style="margin-bottom:16px"><div class="ph"><span>KR</span><span>WORLD</span></div><div class="tx"><div class="s">001 · Sujebi vs. potato gnocchi · Korea × Italy</div><h3>Torn by hand, rolled off a fork</h3><div class="m">Editor-in-Chief · Madame.K · December 20, 2026</div></div></a>
+<h2>Stories</h2><a class="card" href="/001-sujebi-gnocchi/" style="margin-bottom:16px"><div class="ph"><span>KR</span><span>WORLD</span></div><div class="tx"><div class="s">001 · Sujebi vs. potato gnocchi · Korea × Italy</div><h3>Torn by hand, rolled off a fork</h3><span class="cta">Read the story <span class="ar" aria-hidden="true">→</span></span><div class="m">Editor-in-Chief · Madame.K · December 20, 2026</div></div></a>
 </main><footer>KOREA MEETS THE WORLD · Editor-in-Chief Madame.K</footer></div><!--/paper-->
 </body></html>
