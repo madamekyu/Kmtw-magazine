@@ -33,6 +33,30 @@ def shorten(s, limit=158):
     return s if len(s) <= limit else s[:limit - 1].rsplit(' ', 1)[0].rstrip(' ,;:.') + '…'
 
 
+def check_recipes(page, path):
+    """Standard recipe sheets (tools/templates/recipes.html): each pinned by a magnet shaped like the article's own food."""
+    sheets = re.findall(r'<article class="rc">(.*?)</article>', page, re.S)
+    if not sheets:
+        sys.exit(f'{path}: no recipe sheets. Use tools/templates/recipes.html.')
+    for sheet in sheets:
+        name = first(r'<h3>(.*?)</h3>', sheet)
+        m = re.search(r'<img class="magnet" src="/images/magnets/dough-([\w-]+)\.png"', sheet)
+        if not m:
+            sys.exit(f'{path}: recipe "{name}" has no food magnet. See tools/templates/recipes.html.')
+        if m[1] not in path:
+            sys.exit(f'{path}: recipe "{name}" uses the magnet of another food ({m[1]}).')
+        if not os.path.exists(f'images/magnets/dough-{m[1]}.png'):
+            sys.exit(f'{path}: images/magnets/dough-{m[1]}.png is missing. Add it to tools/dough_magnets.js and run it.')
+        lines, steps = (len(re.findall('<li>', first_raw(tag, sheet))) for tag in ('ul', 'ol'))
+        if lines > 3 or steps > 5:
+            print(f'{path}: recipe "{name}" is long ({lines} ingredient lines, {steps} steps); aim for 2-3 and about 4.')
+
+
+def first_raw(tag, fragment):
+    m = re.search(rf'<{tag}>(.*?)</{tag}>', fragment, re.S)
+    return m.group(1) if m else ''
+
+
 def byline_date(page, path):
     m = re.search(r'(%s) (\d{1,2}), (\d{4})' % '|'.join(MONTHS), first(r'<div class="byline">(.*?)</div>', page))
     if not m:
@@ -83,6 +107,7 @@ for f in files:
         missing = [n for n in SECTIONS if not re.search(r'<div class="kicker"[^>]*><i[^>]*>\d</i>' + n + '</div>', page)]
         if missing:
             sys.exit(f'{path}: section missing: {", ".join(missing)}. Every article needs all five.')
+        check_recipes(page, path)
         published = byline_date(page, path)
         modified = conf.get('modified', published)
         tags += [meta('article:published_time', published), meta('article:modified_time', modified)]
