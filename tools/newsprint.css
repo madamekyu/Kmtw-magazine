@@ -135,10 +135,12 @@ figcaption{border:0;font:500 12px/1.5 var(--sans);color:var(--soft);padding-top:
 .alert{background:none;border:0;border-left:5px solid var(--sc);box-shadow:none;color:var(--ink);padding:6px 0 6px 14px}
 .alert b{color:var(--ink)}
 .v{border:1px solid currentColor;border-radius:0;background:none!important;color:var(--soft)!important}
-.rc{background:#fff;border:0;box-shadow:var(--print);padding:22px 18px}
-.recipes .rc:first-child{transform:rotate(-.6deg)}.recipes .rc:nth-child(2){transform:rotate(.5deg);background:#fff}
+/* Recipe sheets: greaseproof paper, slightly see-through so the fabric folds show under the text */
+.rc{background:linear-gradient(115deg,rgba(255,255,255,.34),rgba(255,255,255,0) 38%,rgba(255,255,255,.22) 72%,rgba(255,255,255,0)),rgba(247,234,203,.5);border:1px solid rgba(255,253,244,.75);box-shadow:0 1px 2px rgba(60,45,20,.2),0 8px 18px -10px rgba(60,45,20,.35);padding:22px 18px}
+.recipes .rc:first-child{transform:rotate(-.6deg)}.recipes .rc:nth-child(2){transform:rotate(.5deg)}
 .rc h3{font:900 24px var(--serif)}
 .rc .key{background:none;color:var(--ink);border:0;border-left:4px solid var(--sc);padding:2px 0 2px 10px;font:700 16px/1.55 var(--serif)}
+.rc ul{list-style:none;padding:0;margin:0 0 16px}.rc ul li{margin-bottom:5px}
 .rc h4{font:700 11px/1 var(--sans);letter-spacing:.12em;text-transform:uppercase}
 .last{background:none;color:var(--ink);border:0;border-top:4px double var(--rule);border-bottom:1px solid var(--rule);margin-top:50px;padding:20px 0 28px}
 .last .kicker{color:var(--ink);border:0}.last .kicker i{background:none;color:var(--ink)!important}

@@ -310,10 +310,12 @@ figcaption{border:0;font:500 12px/1.5 var(--sans);color:var(--soft);padding-top:
 .alert{background:none;border:0;border-left:5px solid var(--sc);box-shadow:none;color:var(--ink);padding:6px 0 6px 14px}
 .alert b{color:var(--ink)}
 .v{border:1px solid currentColor;border-radius:0;background:none!important;color:var(--soft)!important}
-.rc{background:#fff;border:0;box-shadow:var(--print);padding:22px 18px}
-.recipes .rc:first-child{transform:rotate(-.6deg)}.recipes .rc:nth-child(2){transform:rotate(.5deg);background:#fff}
+/* Recipe sheets: greaseproof paper, slightly see-through so the fabric folds show under the text */
+.rc{background:linear-gradient(115deg,rgba(255,255,255,.34),rgba(255,255,255,0) 38%,rgba(255,255,255,.22) 72%,rgba(255,255,255,0)),rgba(247,234,203,.5);border:1px solid rgba(255,253,244,.75);box-shadow:0 1px 2px rgba(60,45,20,.2),0 8px 18px -10px rgba(60,45,20,.35);padding:22px 18px}
+.recipes .rc:first-child{transform:rotate(-.6deg)}.recipes .rc:nth-child(2){transform:rotate(.5deg)}
 .rc h3{font:900 24px var(--serif)}
 .rc .key{background:none;color:var(--ink);border:0;border-left:4px solid var(--sc);padding:2px 0 2px 10px;font:700 16px/1.55 var(--serif)}
+.rc ul{list-style:none;padding:0;margin:0 0 16px}.rc ul li{margin-bottom:5px}
 .rc h4{font:700 11px/1 var(--sans);letter-spacing:.12em;text-transform:uppercase}
 .last{background:none;color:var(--ink);border:0;border-top:4px double var(--rule);border-bottom:1px solid var(--rule);margin-top:50px;padding:20px 0 28px}
 .last .kicker{color:var(--ink);border:0}.last .kicker i{background:none;color:var(--ink)!important}
@@ -491,33 +493,33 @@ figcaption{border:0;font:500 12px/1.5 var(--sans);color:var(--soft);padding-top:
   <div class="recipes">
     <article class="rc">
       <h3>Sujebi with potato and Korean zucchini</h3>
-      <div class="meta">Serves 2 · about 50 min (including resting)</div>
-      <p class="key">Knead the dough for at least 5 minutes and rest it for 30. Tear it as thin as you can.</p>
-      <h4>Dough</h4><ul><li>250g all-purpose flour, about 150ml water</li><li>½ tsp salt, 1 tbsp vegetable oil</li></ul>
-      <h4>Stock</h4><ul><li>1.5L water, 15 large dried anchovies, 1 piece dried kelp (dasima), 10×10cm</li></ul>
-      <h4>Vegetables and seasoning</h4><ul><li>1 potato, ½ Korean zucchini (aehobak), ½ onion, ½ Korean leek (daepa)</li><li>1 tbsp minced garlic, 1 tbsp soup soy sauce (guk-ganjang), salt</li></ul>
-      <h4>Method</h4>
+      <div class="meta">Serves 2 · about 50 min, 30 of them resting</div>
+      <p class="key">Knead 5 minutes, rest 30, tear thin.</p>
+      <ul>
+        <li><b>Dough:</b> 250g all-purpose flour, about 150ml water, ½ tsp salt, 1 tbsp vegetable oil</li>
+        <li><b>Stock:</b> 1.5L water, 15 large dried anchovies, a 10×10cm piece of dried kelp (dasima)</li>
+        <li><b>Soup:</b> 1 potato, ½ Korean zucchini (aehobak), ½ onion, ½ Korean leek (daepa), 1 tbsp minced garlic, 1 tbsp soup soy sauce (guk-ganjang), salt</li>
+      </ul>
       <ol>
-        <li>Mix the flour, salt and oil, adding the water a little at a time, and knead for at least 5 minutes, until the dough is as soft as an earlobe. Wrap it and rest it in the fridge for at least 30 minutes.</li>
-        <li>Put the anchovies and kelp in cold water and bring to the boil. Take out the kelp once it boils; simmer the anchovies 10 minutes more, then take them out.</li>
-        <li>Add the potato first and boil for 5 minutes, then add the onion and zucchini.</li>
-        <li>With wet hands, stretch the dough thin and tear off thumb-sized pieces into the pot. The thinner they are, the faster they cook and the clearer the broth.</li>
-        <li>When all the pieces float, add the garlic, soup soy sauce and leek, and season with salt.</li>
+        <li>Mix the dough and knead for at least 5 minutes, until as soft as an earlobe. Wrap and chill for at least 30 minutes.</li>
+        <li>Bring the water, anchovies and kelp to the boil. Take out the kelp, simmer 10 minutes, then take out the anchovies.</li>
+        <li>Boil the potato for 5 minutes, then add the onion and zucchini.</li>
+        <li>With wet hands, stretch the dough thin and tear it into the pot. When it floats, add the garlic, soy sauce and leek, then salt to taste.</li>
       </ol>
     </article>
     <article class="rc">
       <h3>Potato gnocchi with butter and sage</h3>
       <div class="meta">Serves 2–3 · about 1 hr 10 min</div>
-      <p class="key">Do not knead. Stop as soon as the dough barely stops sticking to your hands.</p>
-      <h4>Dough</h4><ul><li>1kg floury potatoes</li><li>About 250g flour (00 or all-purpose), 1 tsp salt</li></ul>
-      <h4>Sauce</h4><ul><li>60g butter, 8–10 sage leaves</li><li>Parmigiano Reggiano</li></ul>
-      <h4>Method</h4>
+      <p class="key">Do not knead. Stop when the dough barely stops sticking.</p>
+      <ul>
+        <li><b>Dough:</b> 1kg floury potatoes, about 250g flour (00 or all-purpose), 1 tsp salt</li>
+        <li><b>Sauce:</b> 60g butter, 8–10 sage leaves, Parmigiano Reggiano</li>
+      </ul>
       <ol>
-        <li>Boil or bake the potatoes in their skins. Peel them while hot and pass them through a ricer, letting the steam carry off the moisture.</li>
-        <li>Salt the potato and gather it lightly by hand, adding the flour a little at a time. Do not knead.</li>
-        <li>Roll into ropes 2cm thick, cut into 2cm lengths, and roll each piece over a fork to make ridges.</li>
-        <li>Drop them into plenty of salted water and lift them out 30 seconds after they float.</li>
-        <li>Melt the butter in a pan, fry the sage until crisp, and toss in the gnocchi. Finish with grated cheese.</li>
+        <li>Cook the potatoes in their skins. Peel and rice them while hot, so the steam escapes.</li>
+        <li>Add the salt, then the flour a little at a time, gathering lightly by hand.</li>
+        <li>Roll into 2cm ropes, cut into 2cm pieces, and roll each over a fork for ridges.</li>
+        <li>Boil in salted water and lift out 30 seconds after they float. Fry the sage in the butter until crisp, toss in the gnocchi and top with cheese.</li>
       </ol>
     </article>
   </div>
