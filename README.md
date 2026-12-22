@@ -4,6 +4,7 @@ Static magazine site (deployed with Vercel).
 
 - `index.html`: home
 - `NNN-slug/index.html`: one folder per article
+- `google82e4a142d24fb7b3.html`: proves site ownership to Google Search Console; never remove it
 - `images/`: article images, named `KMTW-NNN_slot-country.jpg` (slots: cover 4:5, step 4:3, dish 4:3)
 
 ## Publishing a new article
