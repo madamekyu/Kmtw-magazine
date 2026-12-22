@@ -11,6 +11,8 @@ SER = {'same-but-different':'sbd','seasons-and-feasts':'sf','ingredient-and-plac
 TICK = ('<div class="tick" aria-hidden="true"><div>' + ''.join(
     '<span>ONE FOOD</span><i>★</i><span>TWO CULTURES</span><i>★</i><span>A THOUSAND STORIES</span><i>★</i><span>KOREA MEETS THE WORLD</span><i>★</i>'
     for _ in range(4)) + '</div></div>')
+# Every page except home gets a Home button at the top and the end (EIC 2026-12-22)
+HOME = '<nav class="homebar{}" aria-label="{}"><a class="tohome" href="/"><span aria-hidden="true">←</span> {}</a></nav>\n'
 pages = ['index.html'] + glob.glob('series/*/index.html') + glob.glob('0*/index.html')
 for p in pages:
     t = open(p).read()
@@ -22,5 +24,9 @@ for p in pages:
     t = re.sub(r'<div class="paper">\n?', '', t); t = t.replace('</div><!--/paper-->\n', '')
     t = re.sub(r'(<body[^>]*>)', r'\1\n<div class="paper">', t, count=1)
     t = t.replace('</body>', '</div><!--/paper-->\n</body>', 1)
+    t = re.sub(r'<nav class="homebar.*?</nav>\n?', '', t, flags=re.S)
+    if p != 'index.html':
+        t = t.replace('<div class="paper">', '<div class="paper">\n' + HOME.format('', 'Home', 'Home').rstrip('\n'), 1)
+        t = t.replace('<footer>', HOME.format(' end', 'Back to the front page', 'Back to the front page') + '<footer>', 1)
     open(p, 'w').write(t)
     print('styled', p, s)

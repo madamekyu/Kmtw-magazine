@@ -77,12 +77,10 @@ body{margin:0;min-height:100vh;color:var(--ink);font-family:var(--serif);
 @media(min-width:900px){body{padding:56px 40px 80px}}
 
 /* the newspaper */
-.paper{max-width:1080px;margin:0 auto;background-color:var(--news);background-image:var(--linen-l);background-blend-mode:multiply;position:relative;
+.paper{max-width:1080px;margin:0 auto;background-color:var(--news);background-image:url(/images/fabric-creases.webp),var(--linen-l);background-size:1200px 1200px,auto;background-position:50% 0,0 0;background-blend-mode:normal,multiply;position:relative;
  box-shadow:0 1px 2px rgba(0,0,0,.2),0 14px 28px -10px rgba(0,0,0,.4),0 40px 60px -30px rgba(0,0,0,.35);padding:0 18px 26px}
-.paper::before{content:"";position:absolute;left:0;right:0;top:46%;height:30px;pointer-events:none;
- background:linear-gradient(rgba(0,0,0,0),rgba(0,0,0,.05) 48%,rgba(255,255,255,.45) 52%,rgba(0,0,0,0))}
-@media(min-width:900px){.paper{padding:0 44px 40px}.paper::before{top:0;bottom:0;left:calc(50% - 15px);right:auto;width:30px;height:auto;
- background:linear-gradient(90deg,rgba(0,0,0,0),rgba(0,0,0,.05) 48%,rgba(255,255,255,.45) 52%,rgba(0,0,0,0))}}
+/* soft fabric creases (tools/creases.py) replace the straight fold line (EIC 2026-12-22) */
+@media(min-width:900px){.paper{padding:0 44px 40px}}
 .wrap,.col{padding-left:0;padding-right:0}
 
 /* masthead (home & series) */
@@ -108,7 +106,7 @@ body[data-s=sbd] main.wrap>h2{color:var(--ink)}
 /* lead story card */
 .card{display:grid;grid-template-columns:1fr;gap:16px;border:0;box-shadow:none;background:none;outline:0;transform:none}
 .card:hover{transform:none;box-shadow:none}
-.card .ph{display:grid;grid-template-columns:1fr 1fr;gap:12px;background:none;border:0;min-height:0;padding:8px 6px 4px}
+.card .ph{display:grid;grid-template-columns:1fr 1fr;gap:12px;background:none;border:0;box-shadow:none;min-height:0;padding:8px 6px 4px}
 .card .ph span{display:none}
 .card .ph img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;border:7px solid #fff;box-shadow:var(--print);background:#fff}
 .card .ph figure{margin:0;position:relative}.card .ph figure.kr img{transform:rotate(-2.2deg)}.card .ph figure.xx img{transform:rotate(1.6deg) translateY(10px)}
@@ -185,7 +183,7 @@ p{font-size:17px;line-height:1.85}
 .pair{gap:14px;padding:6px}
 .pair figure:first-child{transform:rotate(-1.4deg)}.pair figure:last-child{transform:rotate(1.2deg) translateY(8px)}
 .pair img{border:7px solid #fff;border-bottom-width:24px;box-shadow:var(--print);background:#fff}
-.pair .ph,.ph{border:7px solid #fff;box-shadow:var(--print);background:#ece7dc}
+.pair .ph{border:7px solid #fff;box-shadow:var(--print);background:#ece7dc}
 figcaption{border:0;font:500 12px/1.5 var(--sans);color:var(--soft);padding-top:10px}
 .band{background:none;color:var(--ink);border:0;border-top:4px double var(--rule);margin-top:50px;padding-top:0}
 .band .kicker{color:var(--ink)}.band .kicker i{background:none;color:var(--ink)!important}
@@ -220,16 +218,12 @@ figcaption{border:0;font:500 12px/1.5 var(--sans);color:var(--soft);padding-top:
 .cover .vs{left:calc(50% - 26px)!important;top:clamp(190px,54vw,600px)!important;bottom:auto!important;width:50px!important;height:50px!important}
 @media(min-width:760px){
  .cover{max-width:860px;margin-left:auto!important;margin-right:auto!important}
- .cover figure:first-of-type{margin-right:120px!important}.cover figure:nth-of-type(2){margin-right:96px!important}
- .cover figure:first-of-type::before{right:-112px;width:96px}
- .cover figure:nth-of-type(2)::before{right:-44px;width:40px}
- .cover figure:nth-of-type(2)::after{right:-90px;width:36px}
- .card .ph figure:first-child{margin-right:96px!important}.card .ph figure:nth-child(2){margin-right:80px!important}
- .card .ph figure:first-child::after{right:-90px;width:80px}
- .card .ph figure:nth-child(2)::before{right:-38px;width:34px}
- .card .ph figure:nth-child(2)::after{right:-76px;width:30px}
- .cover .vs{top:440px!important;left:calc(50% - 57px)!important}
- .cover .cr{margin-top:12px!important}}
+ .cover{column-gap:36px!important;max-width:800px;padding-top:34px}
+ .card .ph{column-gap:22px!important;padding:14px 10px 18px}
+ .cover .vs{top:300px!important;left:calc(50% - 25px)!important}
+ .cover .cr{margin-top:8px!important}}
+/* prints stay still, so the photo credit under them is never covered */
+.cover img{animation:none!important}
 /* dish labels pinned to the prints */
 .card .ph .lbl,.cover .tag,.cover .tag.r{position:absolute!important;z-index:6;left:-6px!important;right:auto!important;top:auto!important;bottom:calc(-1 * var(--lb,0px));
   display:inline-block;margin:0!important;padding:5px 9px 6px!important;background:#111!important;color:#fff!important;
@@ -268,12 +262,23 @@ figcaption{border:0;font:500 12px/1.5 var(--sans);color:var(--soft);padding-top:
 .card:focus-visible,.cta:focus-visible{outline:3px solid var(--ink);outline-offset:4px}
 @media(min-width:760px){.card .cta{display:inline-flex}}
 @media(prefers-reduced-motion:reduce){.cta,.cta .ar{transition:none}}
+/* way back to the front page, on every page except home (EIC 2026-12-22) */
+.tohome{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 15px 0 12px;box-sizing:border-box;background:#fff;color:var(--ink);border:1.5px solid var(--ink);box-shadow:2px 3px 0 var(--ink);
+ font:700 12px/1 var(--sans);letter-spacing:.08em;text-transform:uppercase;text-decoration:none;transition:transform .15s,box-shadow .15s}
+.tohome span{font-size:17px;line-height:.7}
+.tohome:hover{transform:translate(2px,2px);box-shadow:0 1px 0 var(--ink)}
+.tohome:focus-visible{outline:3px solid var(--ink);outline-offset:4px}
+.homebar{padding-top:16px}.homebar.end{padding-top:36px;text-align:center}
+.homebar.end .tohome{background:var(--sc)}
+@media(prefers-reduced-motion:reduce){.tohome{transition:none}}
 </style>
 </head><body data-s="ip">
 <div class="paper">
+<nav class="homebar" aria-label="Home"><a class="tohome" href="/"><span aria-hidden="true">←</span> Home</a></nav>
 <header><div class="wrap"><div class="crumb"><a href="/">KOREA MEETS THE WORLD</a> · Series</div>
 <h1 class="s">INGREDIENT &amp; PLACE</h1><div class="sub">Where one ingredient grows</div></div></header>
 <main class="wrap"><h2 style="margin-top:28px">Series</h2><ul class="series"><li class=""><a href="/series/same-but-different/"><span class="k">Compare</span><span class="e">SAME, BUT DIFFERENT</span><span class="n">1 story</span></a></li><li class=""><a href="/series/seasons-and-feasts/"><span class="k">Seasons</span><span class="e">SEASONS &amp; FEASTS</span><span class="n">Coming soon</span></a></li><li class="on"><a href="/series/ingredient-and-place/"><span class="k">Ingredient</span><span class="e">INGREDIENT &amp; PLACE</span><span class="n">Coming soon</span></a></li><li class=""><a href="/series/around-the-home-table/"><span class="k">Home</span><span class="e">AROUND THE HOME TABLE</span><span class="n">Coming soon</span></a></li></ul><p class="intro">Rice, soybeans, potatoes, buckwheat. We follow one ingredient to where it grows and see how it becomes different dishes from region to region, along with the farming, climate and markets that shape a local taste.</p><p class="ex">Coming up: Rice, buckwheat, soybeans, potatoes, local markets</p>
 <h2>Stories</h2><div class="soon"><b>Coming soon</b>The first story in this series is in the works.</div>
-</main><footer>KOREA MEETS THE WORLD · Editor-in-Chief Madame.K</footer></div><!--/paper-->
+</main><nav class="homebar end" aria-label="Back to the front page"><a class="tohome" href="/"><span aria-hidden="true">←</span> Back to the front page</a></nav>
+<footer>KOREA MEETS THE WORLD · Editor-in-Chief Madame.K</footer></div><!--/paper-->
 </body></html>
