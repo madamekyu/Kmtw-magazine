@@ -7,6 +7,8 @@ Wording per page lives in tools/seo.json. A new article folder (NNN-slug/index.h
 without an entry there: its description then comes from the opening paragraph (.dek) and its
 date from the byline. Left out of the sitemap: pages with a noindex tag, and series pages that
 still say "Coming soon".
+
+Stops with an error if an article lacks one of the five sections, so none can go missing unnoticed.
 """
 import datetime, glob, html, json, os, re, sys
 from xml.sax.saxutils import escape
@@ -15,6 +17,7 @@ CFG = json.load(open('tools/seo.json', encoding='utf-8'))
 SITE, NAME = CFG['site'].rstrip('/'), CFG['name']
 BLOCK = re.compile(r'<!--seo-->.*?<!--/seo-->\n?', re.S)
 MONTHS = 'January February March April May June July August September October November December'.split()
+SECTIONS = ['THE CONNECTION', 'SAME, BUT DIFFERENT', 'THE CULTURAL CONTEXT', 'FROM THE KITCHEN', 'THE LAST BITE']
 
 
 def text(fragment):
@@ -77,6 +80,9 @@ for f in files:
              meta('twitter:card', 'summary_large_image', 'name')]
     modified, data = None, None
     if article:
+        missing = [n for n in SECTIONS if not re.search(r'<div class="kicker"[^>]*><i[^>]*>\d</i>' + n + '</div>', page)]
+        if missing:
+            sys.exit(f'{path}: section missing: {", ".join(missing)}. Every article needs all five.')
         published = byline_date(page, path)
         modified = conf.get('modified', published)
         tags += [meta('article:published_time', published), meta('article:modified_time', modified)]

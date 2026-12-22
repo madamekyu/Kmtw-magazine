@@ -17,8 +17,8 @@
 <meta property="og:image" content="https://kmtw-magazine.vercel.app/images/share/001-sujebi-gnocchi.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <meta property="article:published_time" content="2026-12-20">
-<meta property="article:modified_time" content="2026-12-21">
-<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Article", "headline": "Sujebi vs. Gnocchi: Korean and Italian Dough Compared", "description": "Korean sujebi and Italian potato gnocchi are both boiled pieces of dough. See how their dough, texture and history differ, with a recipe for each.", "inLanguage": "en", "mainEntityOfPage": "https://kmtw-magazine.vercel.app/001-sujebi-gnocchi/", "image": ["https://kmtw-magazine.vercel.app/images/KMTW-001_cover-kr.jpg", "https://kmtw-magazine.vercel.app/images/KMTW-001_cover-it.jpg"], "datePublished": "2026-12-20", "dateModified": "2026-12-21", "author": {"@type": "Organization", "name": "KMTW Editors", "url": "https://kmtw-magazine.vercel.app/"}, "editor": {"@type": "Person", "name": "Madame.K", "jobTitle": "Editor-in-Chief"}, "publisher": {"@type": "Organization", "name": "KOREA MEETS THE WORLD", "url": "https://kmtw-magazine.vercel.app/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "KOREA MEETS THE WORLD", "item": "https://kmtw-magazine.vercel.app/"}, {"@type": "ListItem", "position": 2, "name": "SAME, BUT DIFFERENT", "item": "https://kmtw-magazine.vercel.app/series/same-but-different/"}, {"@type": "ListItem", "position": 3, "name": "Torn by hand, rolled off a fork", "item": "https://kmtw-magazine.vercel.app/001-sujebi-gnocchi/"}]}]}</script>
+<meta property="article:modified_time" content="2026-12-22">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Article", "headline": "Sujebi vs. Gnocchi: Korean and Italian Dough Compared", "description": "Korean sujebi and Italian potato gnocchi are both boiled pieces of dough. See how their dough, texture and history differ, with a recipe for each.", "inLanguage": "en", "mainEntityOfPage": "https://kmtw-magazine.vercel.app/001-sujebi-gnocchi/", "image": ["https://kmtw-magazine.vercel.app/images/KMTW-001_cover-kr.jpg", "https://kmtw-magazine.vercel.app/images/KMTW-001_cover-it.jpg"], "datePublished": "2026-12-20", "dateModified": "2026-12-22", "author": {"@type": "Organization", "name": "KMTW Editors", "url": "https://kmtw-magazine.vercel.app/"}, "editor": {"@type": "Person", "name": "Madame.K", "jobTitle": "Editor-in-Chief"}, "publisher": {"@type": "Organization", "name": "KOREA MEETS THE WORLD", "url": "https://kmtw-magazine.vercel.app/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "KOREA MEETS THE WORLD", "item": "https://kmtw-magazine.vercel.app/"}, {"@type": "ListItem", "position": 2, "name": "SAME, BUT DIFFERENT", "item": "https://kmtw-magazine.vercel.app/series/same-but-different/"}, {"@type": "ListItem", "position": 3, "name": "Torn by hand, rolled off a fork", "item": "https://kmtw-magazine.vercel.app/001-sujebi-gnocchi/"}]}]}</script>
 <!--/seo-->
 <meta name="claude:search" content="A long-form food culture magazine article comparing Korean sujebi and Italian potato gnocchi. Readers scroll through a split photo cover, a side-by-side comparison, a two-country timeline, two recipes and a source list. It looks like a printed food magazine feature with large Korean serif headlines and photo credits.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -310,10 +310,15 @@ figcaption{border:0;font:500 12px/1.5 var(--sans);color:var(--soft);padding-top:
 .alert{background:none;border:0;border-left:5px solid var(--sc);box-shadow:none;color:var(--ink);padding:6px 0 6px 14px}
 .alert b{color:var(--ink)}
 .v{border:1px solid currentColor;border-radius:0;background:none!important;color:var(--soft)!important}
-.rc{background:#fff;border:0;box-shadow:var(--print);padding:22px 18px}
-.recipes .rc:first-child{transform:rotate(-.6deg)}.recipes .rc:nth-child(2){transform:rotate(.5deg);background:#fff}
+/* Recipe sheets: white greaseproof paper, slightly see-through so the fabric folds show under the text,
+   each held by a dough-shaped fridge magnet (tools/dough_magnets.js) */
+.rc{position:relative;background:linear-gradient(115deg,rgba(255,255,255,.3),rgba(255,255,255,0) 38%,rgba(255,255,255,.2) 72%,rgba(255,255,255,0)),rgba(255,255,255,.62);border:1px solid rgba(255,255,255,.9);box-shadow:0 1px 2px rgba(40,40,40,.18),0 8px 18px -10px rgba(40,40,40,.35);padding:62px 18px 22px}
+.recipes{gap:58px 26px;margin-top:62px}
+.rc .magnet{position:absolute;top:-54px;left:50%;width:118px;height:118px;margin-left:-59px;filter:drop-shadow(0 2px 1px rgba(40,30,20,.35)) drop-shadow(3px 8px 6px rgba(40,30,20,.3));pointer-events:none}
+.recipes .rc:first-child{transform:rotate(-.6deg)}.recipes .rc:nth-child(2){transform:rotate(.5deg)}
 .rc h3{font:900 24px var(--serif)}
 .rc .key{background:none;color:var(--ink);border:0;border-left:4px solid var(--sc);padding:2px 0 2px 10px;font:700 16px/1.55 var(--serif)}
+.rc ul{list-style:none;padding:0;margin:0 0 16px}.rc ul li{margin-bottom:5px}
 .rc h4{font:700 11px/1 var(--sans);letter-spacing:.12em;text-transform:uppercase}
 .last{background:none;color:var(--ink);border:0;border-top:4px double var(--rule);border-bottom:1px solid var(--rule);margin-top:50px;padding:20px 0 28px}
 .last .kicker{color:var(--ink);border:0}.last .kicker i{background:none;color:var(--ink)!important}
@@ -395,6 +400,10 @@ figcaption{border:0;font:500 12px/1.5 var(--sans);color:var(--soft);padding-top:
 .talkb{display:flex;flex-wrap:wrap;gap:14px;justify-content:center}
 .tohome.main{background:var(--sc)}
 .tohome.ig path{stroke-linejoin:round;stroke-linecap:round}
+/* Source numbers in the text; each links to its entry in the source list */
+.ref{font:600 11px/1 var(--sans,sans-serif);vertical-align:super;text-decoration:none;color:var(--soft);padding:4px 2px}
+.ref:hover,.ref:focus-visible{color:var(--ink);text-decoration:underline}
+.src li:target{background:rgba(232,65,44,.12)}
 </style>
 </head>
 <body data-s="sbd">
@@ -450,6 +459,33 @@ figcaption{border:0;font:500 12px/1.5 var(--sans);color:var(--soft);padding-top:
   </div>
 </section>
 
+<!-- 3 -->
+<section class="band" id="context">
+  <div class="col sec" style="padding-bottom:0">
+    <div class="kicker"><i>3</i>THE CULTURAL CONTEXT</div>
+    <h2>When wheat was scarce, and before the potato</h2>
+    <p>Sujebi was not always an everyday meal, and gnocchi did not always contain potato. Here are the two histories on one line. The small numbers lead to the sources.</p>
+    <div class="lanes"><span class="lk">Korea and East Asia</span><span class="li">Italy</span></div>
+    <ol class="tl">
+      <li class="k"><span class="y">530–550</span><span><span class="c">China</span>The farming manual <i>Qimin Yaoshu</i> describes <i>botuo</i> (餺飥). The Encyclopedia of Korean Culture treats it as an early form of sujebi.<a class="ref" href="#src-1" aria-label="Source 1">1</a></span></li>
+      <li class="k"><span class="y">Goryeo<br>918–1392</span><span><span class="c">Korea</span>Little wheat is harvested, and records mention imports from China. With wheat this scarce, the encyclopedia concludes, sujebi did not begin as food for ordinary people.<a class="ref" href="#src-1" aria-label="Source 1">1</a></span></li>
+      <li class="i"><span class="y">14th century</span><span><span class="c">Bologna</span>A manuscript in Bologna’s university library has gnocchi made of fresh cheese, egg yolk and flour, cooked in boiling water. There is no potato in it.<a class="ref" href="#src-5" aria-label="Source 5">5</a><a class="ref" href="#src-8" aria-label="Source 8">8</a></span></li>
+      <li class="k"><span class="y">Joseon<br>1392–1910</span><span><span class="c">Korea</span>Sujebi goes by the name <i>undubyeong</i> (雲頭餠). One recipe, recorded in the later cookbook <i>Joseon Musang Sinsik Yori Jebeop</i>, seasons the dough with minced meat and spoons it into chicken broth.<a class="ref" href="#src-1" aria-label="Source 1">1</a></span></li>
+      <li class="i"><span class="y">15th century</span><span><span class="c">Lombardy</span>Gnocchi of bread, milk and ground almonds are called <i>zanzarelli</i>.<a class="ref" href="#src-4" aria-label="Source 4">4</a></span></li>
+      <li class="i"><span class="y">1570</span><span><span class="c">Italy</span>Bartolomeo Scappi’s cookbook prints a recipe for “gnocchi”: a dough of flour and breadcrumbs pushed through a cheese grater.<a class="ref" href="#src-4" aria-label="Source 4">4</a></span></li>
+      <li class="i"><span class="y">1764</span><span><span class="c">Italy</span>Famine strikes. Gambero Rosso links the spread of the potato to its aftermath and places the first potato gnocchi recipes at the end of the century.<a class="ref" href="#src-3" aria-label="Source 3">3</a></span></li>
+      <li class="i"><span class="y">1891</span><span><span class="c">Florence</span>Pellegrino Artusi publishes <i>La scienza in cucina</i>. Potato gnocchi is recipe no. 89 in the edition we read: 400g yellow potatoes, 150g flour, each piece pressed with the thumb against the back of a grater.<a class="ref" href="#src-6" aria-label="Source 6">6</a><a class="ref" href="#src-7" aria-label="Source 7">7</a></span></li>
+      <li class="k"><span class="y">1950s</span><span><span class="c">Korea</span>Flour arrives as relief aid after the Korean War, and sujebi becomes a staple for ordinary households.<a class="ref" href="#src-1" aria-label="Source 1">1</a></span></li>
+      <li class="k"><span class="y">1962</span><span><span class="c">Korea</span>In November the government begins a full campaign for mixed-grain and flour meals. Flour eaten per person rises from 13.8kg in 1965 to 28.7kg in 1969.<a class="ref" href="#src-2" aria-label="Source 2">2</a></span></li>
+      <li class="k"><span class="y">1977</span><span><span class="c">Korea</span>The administrative orders behind the campaign are lifted.<a class="ref" href="#src-2" aria-label="Source 2">2</a></span></li>
+    </ol>
+    <div class="alert"><b>Where the sources disagree.</b> Nobody we read agrees on when potato gnocchi began. Saveur says the 16th or, more likely, the 17th century<a class="ref" href="#src-4" aria-label="Source 4">4</a>; Gambero Rosso says the end of the 18th<a class="ref" href="#src-3" aria-label="Source 3">3</a>. We leave the date open. The first sujebi in Korea cannot be dated either, because so few records survive<a class="ref" href="#src-1" aria-label="Source 1">1</a>. And we found no figures showing how far the flour campaign itself raised sujebi eating.</div>
+
+    <h3>Same shape, different shortage</h3>
+    <p>Both dishes are tied to times when something ran short, but not the same thing. In Korea rice was short, flour filled the gap, and sujebi became a meal in place of rice. In Italy potato took the place of some of the flour and made it go further. One kitchen moved toward more wheat, the other toward less. <span class="v int">Editors’ interpretation</span></p>
+  </div>
+</section>
+
 <!-- 4 -->
 <section class="sec wrap" id="kitchen">
   <div class="col" style="padding:0">
@@ -459,34 +495,36 @@ figcaption{border:0;font:500 12px/1.5 var(--sans);color:var(--soft);padding-top:
   </div>
   <div class="recipes">
     <article class="rc">
+      <img class="magnet" src="/images/magnets/dough-sujebi.png" alt="" width="118" height="118">
       <h3>Sujebi with potato and Korean zucchini</h3>
-      <div class="meta">Serves 2 · about 50 min (including resting)</div>
-      <p class="key">Knead the dough for at least 5 minutes and rest it for 30. Tear it as thin as you can.</p>
-      <h4>Dough</h4><ul><li>250g all-purpose flour, about 150ml water</li><li>½ tsp salt, 1 tbsp vegetable oil</li></ul>
-      <h4>Stock</h4><ul><li>1.5L water, 15 large dried anchovies, 1 piece dried kelp (dasima), 10×10cm</li></ul>
-      <h4>Vegetables and seasoning</h4><ul><li>1 potato, ½ Korean zucchini (aehobak), ½ onion, ½ Korean leek (daepa)</li><li>1 tbsp minced garlic, 1 tbsp soup soy sauce (guk-ganjang), salt</li></ul>
-      <h4>Method</h4>
+      <div class="meta">Serves 2 · about 50 min, 30 of them resting</div>
+      <p class="key">Knead 5 minutes, rest 30, tear thin.</p>
+      <ul>
+        <li><b>Dough:</b> 250g all-purpose flour, about 150ml water, ½ tsp salt, 1 tbsp vegetable oil</li>
+        <li><b>Stock:</b> 1.5L water, 15 large dried anchovies, a 10×10cm piece of dried kelp (dasima)</li>
+        <li><b>Soup:</b> 1 potato, ½ Korean zucchini (aehobak), ½ onion, ½ Korean leek (daepa), 1 tbsp minced garlic, 1 tbsp soup soy sauce (guk-ganjang), salt</li>
+      </ul>
       <ol>
-        <li>Mix the flour, salt and oil, adding the water a little at a time, and knead for at least 5 minutes, until the dough is as soft as an earlobe. Wrap it and rest it in the fridge for at least 30 minutes.</li>
-        <li>Put the anchovies and kelp in cold water and bring to the boil. Take out the kelp once it boils; simmer the anchovies 10 minutes more, then take them out.</li>
-        <li>Add the potato first and boil for 5 minutes, then add the onion and zucchini.</li>
-        <li>With wet hands, stretch the dough thin and tear off thumb-sized pieces into the pot. The thinner they are, the faster they cook and the clearer the broth.</li>
-        <li>When all the pieces float, add the garlic, soup soy sauce and leek, and season with salt.</li>
+        <li>Mix the dough and knead for at least 5 minutes, until as soft as an earlobe. Wrap and chill for at least 30 minutes.</li>
+        <li>Bring the water, anchovies and kelp to the boil. Take out the kelp, simmer 10 minutes, then take out the anchovies.</li>
+        <li>Boil the potato for 5 minutes, then add the onion and zucchini.</li>
+        <li>With wet hands, stretch the dough thin and tear it into the pot. When it floats, add the garlic, soy sauce and leek, then salt to taste.</li>
       </ol>
     </article>
     <article class="rc">
+      <img class="magnet" src="/images/magnets/dough-gnocchi.png" alt="" width="118" height="118">
       <h3>Potato gnocchi with butter and sage</h3>
       <div class="meta">Serves 2–3 · about 1 hr 10 min</div>
-      <p class="key">Do not knead. Stop as soon as the dough barely stops sticking to your hands.</p>
-      <h4>Dough</h4><ul><li>1kg floury potatoes</li><li>About 250g flour (00 or all-purpose), 1 tsp salt</li></ul>
-      <h4>Sauce</h4><ul><li>60g butter, 8–10 sage leaves</li><li>Parmigiano Reggiano</li></ul>
-      <h4>Method</h4>
+      <p class="key">Do not knead. Stop when the dough barely stops sticking.</p>
+      <ul>
+        <li><b>Dough:</b> 1kg floury potatoes, about 250g flour (00 or all-purpose), 1 tsp salt</li>
+        <li><b>Sauce:</b> 60g butter, 8–10 sage leaves, Parmigiano Reggiano</li>
+      </ul>
       <ol>
-        <li>Boil or bake the potatoes in their skins. Peel them while hot and pass them through a ricer, letting the steam carry off the moisture.</li>
-        <li>Salt the potato and gather it lightly by hand, adding the flour a little at a time. Do not knead.</li>
-        <li>Roll into ropes 2cm thick, cut into 2cm lengths, and roll each piece over a fork to make ridges.</li>
-        <li>Drop them into plenty of salted water and lift them out 30 seconds after they float.</li>
-        <li>Melt the butter in a pan, fry the sage until crisp, and toss in the gnocchi. Finish with grated cheese.</li>
+        <li>Cook the potatoes in their skins. Peel and rice them while hot, so the steam escapes.</li>
+        <li>Add the salt, then the flour a little at a time, gathering lightly by hand.</li>
+        <li>Roll into 2cm ropes, cut into 2cm pieces, and roll each over a fork for ridges.</li>
+        <li>Boil in salted water and lift out 30 seconds after they float. Fry the sage in the butter until crisp, toss in the gnocchi and top with cheese.</li>
       </ol>
     </article>
   </div>
@@ -505,16 +543,17 @@ figcaption{border:0;font:500 12px/1.5 var(--sans);color:var(--soft);padding-top:
 <section class="src col" id="sources">
   <h2>Sources</h2>
   <ol>
-    <li>Encyclopedia of Korean Culture (한국민족문화대백과사전), “Sujebi” (수제비). <a class="u" href="https://encykorea.aks.ac.kr/Article/E0031678">encykorea.aks.ac.kr/Article/E0031678</a></li>
-    <li>National Archives of Korea (국가기록원), “Encouraging mixed-grain and flour meals” (혼분식 장려). <a class="u" href="https://theme.archives.go.kr/next/koreaOfRecord/EncourageSoul.do">theme.archives.go.kr/next/koreaOfRecord/EncourageSoul.do</a></li>
-    <li>Gambero Rosso, “Storia degli gnocchi di patate”. <a class="u" href="https://www.gamberorosso.it/notizie/storia-degli-gnocchi-di-patate/">gamberorosso.it/notizie/storia-degli-gnocchi-di-patate</a></li>
-    <li>Saveur, “Pasta’s Predecessor: The History of Gnocchi”. <a class="u" href="https://www.saveur.com/article/food/history-of-gnocchi">saveur.com/article/food/history-of-gnocchi</a></li>
-    <li>Gambero Rosso, “Gnocchi medievali: origine, storia e ricetta”. <a class="u" href="https://www.gamberorosso.it/attualita/gnocchi-medievali-origine-storia-e-ricetta/">gamberorosso.it/attualita/gnocchi-medievali-origine-storia-e-ricetta</a></li>
-    <li>Pellegrino Artusi, <i>La scienza in cucina e l’arte di mangiar bene</i>, recipe no. 89, “Gnocchi di patate”, IntraText edition. <a class="u" href="https://www.intratext.com/IXT/ITA2775/_P2Q.HTM">intratext.com/IXT/ITA2775/_P2Q.HTM</a></li>
-    <li>Pellegrino Artusi, <i>La scienza in cucina e l’arte di mangiar bene</i> (1891), Liber Liber digital edition. <a class="u" href="https://linux.studenti.polito.it/static_resources/liberliber/biblioteca/a/artusi/la_scienza_in_cucina_e_l_arte_di_mangiar_bene/pdf/la_sci_p.pdf">PDF</a></li>
+    <li id="src-1">Encyclopedia of Korean Culture (한국민족문화대백과사전), “Sujebi” (수제비). <a class="u" href="https://encykorea.aks.ac.kr/Article/E0031678">encykorea.aks.ac.kr/Article/E0031678</a></li>
+    <li id="src-2">National Archives of Korea (국가기록원), “Encouraging mixed-grain and flour meals” (혼분식 장려). <a class="u" href="https://theme.archives.go.kr/next/koreaOfRecord/EncourageSoul.do">theme.archives.go.kr/next/koreaOfRecord/EncourageSoul.do</a></li>
+    <li id="src-3">Gambero Rosso, “Storia degli gnocchi di patate”. <a class="u" href="https://www.gamberorosso.it/notizie/storia-degli-gnocchi-di-patate/">gamberorosso.it/notizie/storia-degli-gnocchi-di-patate</a></li>
+    <li id="src-4">Saveur, “Pasta’s Predecessor: The History of Gnocchi”. <a class="u" href="https://www.saveur.com/article/food/history-of-gnocchi">saveur.com/article/food/history-of-gnocchi</a></li>
+    <li id="src-5">Gambero Rosso, “Gnocchi medievali: origine, storia e ricetta”. <a class="u" href="https://www.gamberorosso.it/attualita/gnocchi-medievali-origine-storia-e-ricetta/">gamberorosso.it/attualita/gnocchi-medievali-origine-storia-e-ricetta</a></li>
+    <li id="src-6">Pellegrino Artusi, <i>La scienza in cucina e l’arte di mangiar bene</i>, recipe no. 89, “Gnocchi di patate”, IntraText edition. <a class="u" href="https://www.intratext.com/IXT/ITA2775/_P2Q.HTM">intratext.com/IXT/ITA2775/_P2Q.HTM</a></li>
+    <li id="src-7">Pellegrino Artusi, <i>La scienza in cucina e l’arte di mangiar bene</i> (1891), Liber Liber digital edition. <a class="u" href="https://linux.studenti.polito.it/static_resources/liberliber/biblioteca/a/artusi/la_scienza_in_cucina_e_l_arte_di_mangiar_bene/pdf/la_sci_p.pdf">PDF</a></li>
+    <li id="src-8">Olindo Guerrini (ed.), <i>Frammento di un libro di cucina del sec. XIV</i>, transcribed from Codex 158, Bologna University Library; recipe “I gnocchi”. <a class="u" href="https://archive.org/stream/frammentodiunlib00guer/frammentodiunlib00guer_djvu.txt">archive.org/stream/frammentodiunlib00guer</a></li>
   </ol>
   <h2>Images</h2>
-  <p>All photos are freely licensed images from Wikimedia Commons, cropped to fit the layout.</p>
+  <p>All photos are freely licensed images from Wikimedia Commons, cropped to fit the layout. The dough magnets on the recipes are computer-made illustrations.</p>
   <ol>
     <li>Sujebi (cover): 방신애, CC BY-SA 4.0. <a class="u" href="https://commons.wikimedia.org/wiki/File:Sujebi.jpg">commons.wikimedia.org/wiki/File:Sujebi.jpg</a></li>
     <li>Potato gnocchi (cover): Amy Aletheia Cahill, CC BY-SA 4.0. <a class="u" href="https://commons.wikimedia.org/wiki/File:Gnocchi_Red_Sauce.jpg">commons.wikimedia.org/wiki/File:Gnocchi_Red_Sauce.jpg</a></li>
