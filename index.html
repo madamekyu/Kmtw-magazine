@@ -274,13 +274,17 @@ figcaption{border:0;font:500 12px/1.5 var(--sans);color:var(--soft);padding-top:
 .tohome span{font-size:17px;line-height:.7}
 .tohome:hover{transform:translate(2px,2px);box-shadow:0 1px 0 var(--ink)}
 .tohome:focus-visible{outline:3px solid var(--ink);outline-offset:4px}
-.homebar{padding-top:16px}.homebar.end{padding-top:36px;text-align:center}
-.homebar.end .tohome{background:var(--sc)}
+.homebar{display:flex;align-items:center;gap:14px;padding-top:16px}.homebar .ig{margin-left:auto}
+.homebar.end{padding-top:36px;justify-content:center;flex-wrap:wrap}.homebar.end .ig{margin-left:0}
+.homebar.end .tohome:not(.ig){background:var(--sc)}
+.tohome.ig svg{width:19px;height:19px;flex:none;fill:none;stroke:currentColor;stroke-width:2}.tohome.ig .dot{fill:currentColor;stroke:none}
+.homebar.end .ig{text-transform:none;letter-spacing:.02em;font-size:13.5px}
 @media(prefers-reduced-motion:reduce){.tohome{transition:none}}
 </style>
 </head>
 <body data-s="sbd">
 <div class="paper">
+<nav class="homebar" aria-label="Site links"><a class="tohome ig" href="https://www.instagram.com/madame_k_foodmiles/" target="_blank" rel="noopener" aria-label="Instagram: @madame_k_foodmiles (opens in a new tab)"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle class="dot" cx="17.2" cy="6.8" r="1.2"/></svg>Instagram</a></nav>
 <header><div class="wrap">
 <h1>KOREA MEETS<br>THE WORLD</h1>
 <div class="sub">K-food and its look-alikes</div>
@@ -297,6 +301,7 @@ figcaption{border:0;font:500 12px/1.5 var(--sans);color:var(--soft);padding-top:
 <h2>Series</h2>
 <ul class="series"><li class=""><a href="/series/same-but-different/"><span class="k">Compare</span><span class="e">SAME, BUT DIFFERENT</span><span class="n">1 story</span></a></li><li class=""><a href="/series/seasons-and-feasts/"><span class="k">Seasons</span><span class="e">SEASONS &amp; FEASTS</span><span class="n">Coming soon</span></a></li><li class=""><a href="/series/ingredient-and-place/"><span class="k">Ingredient</span><span class="e">INGREDIENT &amp; PLACE</span><span class="n">Coming soon</span></a></li><li class=""><a href="/series/around-the-home-table/"><span class="k">Home</span><span class="e">AROUND THE HOME TABLE</span><span class="n">Coming soon</span></a></li></ul>
 </main>
+<nav class="homebar end" aria-label="Page links"><a class="tohome ig" href="https://www.instagram.com/madame_k_foodmiles/" target="_blank" rel="noopener" aria-label="Instagram: @madame_k_foodmiles (opens in a new tab)"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle class="dot" cx="17.2" cy="6.8" r="1.2"/></svg>@madame_k_foodmiles</a></nav>
 <footer>KOREA MEETS THE WORLD · Editor-in-Chief Madame.K</footer>
 </div><!--/paper-->
 </body>

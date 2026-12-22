@@ -11,8 +11,12 @@ SER = {'same-but-different':'sbd','seasons-and-feasts':'sf','ingredient-and-plac
 TICK = ('<div class="tick" aria-hidden="true"><div>' + ''.join(
     '<span>ONE FOOD</span><i>★</i><span>TWO CULTURES</span><i>★</i><span>A THOUSAND STORIES</span><i>★</i><span>KOREA MEETS THE WORLD</span><i>★</i>'
     for _ in range(4)) + '</div></div>')
-# Every page except home gets a Home button at the top and the end (EIC 2026-12-22)
-HOME = '<nav class="homebar{}" aria-label="{}"><a class="tohome" href="/"><span aria-hidden="true">←</span> {}</a></nav>\n'
+# Top bar and end-of-page buttons (EIC 2026-12-22): Home on every page except home, Instagram on every page
+HOME = '<a class="tohome" href="/"><span aria-hidden="true">←</span> {}</a>'
+IG = ('<a class="tohome ig" href="https://www.instagram.com/madame_k_foodmiles/" target="_blank" rel="noopener" aria-label="Instagram: @madame_k_foodmiles (opens in a new tab)">'
+      '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle class="dot" cx="17.2" cy="6.8" r="1.2"/></svg>{}</a>')
+def bar(cls, *links):
+    return f'<nav class="homebar{cls}" aria-label="{"Page links" if cls else "Site links"}">' + ''.join(links) + '</nav>\n'
 pages = ['index.html'] + glob.glob('series/*/index.html') + glob.glob('0*/index.html')
 for p in pages:
     t = open(p).read()
@@ -25,8 +29,8 @@ for p in pages:
     t = re.sub(r'(<body[^>]*>)', r'\1\n<div class="paper">', t, count=1)
     t = t.replace('</body>', '</div><!--/paper-->\n</body>', 1)
     t = re.sub(r'<nav class="homebar.*?</nav>\n?', '', t, flags=re.S)
-    if p != 'index.html':
-        t = t.replace('<div class="paper">', '<div class="paper">\n' + HOME.format('', 'Home', 'Home').rstrip('\n'), 1)
-        t = t.replace('<footer>', HOME.format(' end', 'Back to the front page', 'Back to the front page') + '<footer>', 1)
+    home = p == 'index.html'
+    t = t.replace('<div class="paper">', '<div class="paper">\n' + bar('', *([] if home else [HOME.format('Home')]), IG.format('Instagram')).rstrip('\n'), 1)
+    t = t.replace('<footer>', bar(' end', *([] if home else [HOME.format('Back to the front page')]), IG.format('@madame_k_foodmiles')) + '<footer>', 1)
     open(p, 'w').write(t)
     print('styled', p, s)
