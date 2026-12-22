@@ -25,7 +25,7 @@ def ul(cur=None):
 def page(s):
     slug, name, short, ko, intro, ex, arts = s
     body = ''.join(
-        f'<a class="card" href="{u}" style="margin-bottom:16px"><div class="ph"><span>KR</span><span>WORLD</span></div>'
+        f'<a class="card" href="{u}" style="margin-bottom:16px"><div class="ph"><figure class="kr"><img src="/images/KMTW-001_cover-kr.jpg" alt="A bowl of sujebi" width="1200" height="1500"><b class="lbl">Sujebi <i>Korea</i></b></figure><figure class="xx"><img src="/images/KMTW-001_cover-it.jpg" alt="A bowl of potato gnocchi" width="1280" height="1600"><b class="lbl">Gnocchi <i>Italy</i></b></figure></div>'
         f'<div class="tx"><div class="s">{n} · {html.escape(sub)}</div><h3>{html.escape(t)}</h3><span class="cta">Read the story <span class="ar" aria-hidden="true">→</span></span>'
         f'<div class="m">Editor-in-Chief · Madame.K · {d}</div></div></a>' for n, u, t, sub, d in arts
     ) or '<div class="soon"><b>Coming soon</b>The first story in this series is in the works.</div>'
