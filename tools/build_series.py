@@ -8,7 +8,7 @@ SERIES = [
   'Sujebi vs. gnocchi, mandu vs. ravioli, kimchi vs. sauerkraut',
   [dict(no='001', url='/001-sujebi-gnocchi/', title='Torn by hand, rolled off a fork', foods='Sujebi vs. potato gnocchi', countries='Korea × Italy', date='December 20, 2026',
         summary='Sujebi and potato gnocchi. Both are boiled pieces of dough, so why do they end up on such different tables?',
-        pair=[('kr', 'Sujebi', 'Korea', 'A bowl of sujebi'), ('it', 'Gnocchi', 'Italy', 'A bowl of potato gnocchi')])]),
+        pair=[('kr', 'Sujebi', 'Korea', 'A bowl of sujebi'), ('it', 'Gnocchi', 'Italy', 'A bowl of ridged gnocchi')])]),
  ('seasons-and-feasts','SEASONS & FEASTS','Seasons','Same day, different tables',
   'Christmas, New Year, harvest, midsummer. What do people in Korea and around the world eat at the same time of year? We set the seasonal and holiday tables of different countries side by side.',
   'Christmas food, Seollal vs. New Year dishes around the world, Chuseok and harvest foods, Boknal and summer food',[]),
