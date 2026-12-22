@@ -213,3 +213,10 @@ figcaption{border:0;font:500 12px/1.5 var(--sans);color:var(--soft);padding-top:
 .tohome.ig svg{width:19px;height:19px;flex:none;fill:none;stroke:currentColor;stroke-width:2}.tohome.ig .dot{fill:currentColor;stroke:none}
 .homebar.end .ig{text-transform:none;letter-spacing:.02em;font-size:13.5px}
 @media(prefers-reduced-motion:reduce){.tohome{transition:none}}
+/* comments and DM (EIC 2026-12-22) */
+.talk{padding-top:36px;padding-bottom:12px;text-align:center}
+.talk h2{font:900 clamp(26px,6.6vw,38px)/1.15 var(--serif);letter-spacing:-.03em;margin:0 0 6px}
+.talk p{font:400 16.5px/1.65 var(--serif);color:#2a2926;margin:0 0 20px}
+.talkb{display:flex;flex-wrap:wrap;gap:14px;justify-content:center}
+.tohome.main{background:var(--sc)}
+.tohome.ig path{stroke-linejoin:round;stroke-linecap:round}

@@ -1,7 +1,7 @@
 """Inject the CHROMA TABLE design layer into every page. Idempotent.
 Usage (repo root): python3 tools/apply_design.py  -> all pages.
 Removes the older premium layer if present. Series colour per page via body data-s."""
-import re, glob, sys
+import re, glob, json, os, sys
 sys.path.insert(0, 'tools')
 import sys as _s; _s.path.insert(0,'tools')
 from fabric import linen
@@ -13,8 +13,22 @@ TICK = ('<div class="tick" aria-hidden="true"><div>' + ''.join(
     for _ in range(4)) + '</div></div>')
 # Top bar and end-of-page buttons (EIC 2026-12-22): Home on every page except home, Instagram on every page
 HOME = '<a class="tohome" href="/"><span aria-hidden="true">←</span> {}</a>'
-IG = ('<a class="tohome ig" href="https://www.instagram.com/madame_k_foodmiles/" target="_blank" rel="noopener" aria-label="Instagram: @madame_k_foodmiles (opens in a new tab)">'
-      '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle class="dot" cx="17.2" cy="6.8" r="1.2"/></svg>{}</a>')
+INSTA = json.load(open('tools/instagram.json'))  # account, and each article's own post once it is up
+USER = INSTA['account']
+GLYPH = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle class="dot" cx="17.2" cy="6.8" r="1.2"/></svg>'
+PLANE = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 3 10.5 13.5M21 3l-6.8 18-3.7-7.5L3 9.8z"/></svg>'
+def insta(cls, url, icon, text, label):
+    return f'<a class="tohome ig{cls}" href="{url}" target="_blank" rel="noopener" aria-label="{label} (opens in a new tab)">{icon}{text}</a>'
+def profile(text):
+    return insta('', f'https://www.instagram.com/{USER}/', GLYPH, text, f'Instagram: @{USER}')
+DM = insta('', f'https://ig.me/m/{USER}', PLANE, 'Send a DM', f'Send a DM to @{USER} on Instagram')
+def talk(slug):
+    """End-of-article invitation. Links to the article's own post, or to the profile until that post exists."""
+    post = INSTA['posts'].get(slug)
+    where = "Leave a comment on this story's Instagram post" if post else 'Follow us on Instagram and tell us there'
+    main = insta(' main', post or f'https://www.instagram.com/{USER}/', GLYPH, 'Join the conversation on Instagram', 'Join the conversation on Instagram')
+    return ('<section class="talk col" id="conversation"><h2>What do you think?</h2>'
+            f'<p>{where}, or write to Madame.K directly.</p><div class="talkb">{main}{DM}</div></section>\n')
 def bar(cls, *links):
     return f'<nav class="homebar{cls}" aria-label="{"Page links" if cls else "Site links"}">' + ''.join(links) + '</nav>\n'
 pages = ['index.html'] + glob.glob('series/*/index.html') + glob.glob('0*/index.html')
@@ -30,7 +44,11 @@ for p in pages:
     t = t.replace('</body>', '</div><!--/paper-->\n</body>', 1)
     t = re.sub(r'<nav class="homebar.*?</nav>\n?', '', t, flags=re.S)
     home = p == 'index.html'
-    t = t.replace('<div class="paper">', '<div class="paper">\n' + bar('', *([] if home else [HOME.format('Home')]), IG.format('Instagram')).rstrip('\n'), 1)
-    t = t.replace('<footer>', bar(' end', *([] if home else [HOME.format('Back to the front page')]), IG.format('@madame_k_foodmiles')) + '<footer>', 1)
+    t = t.replace('<div class="paper">', '<div class="paper">\n' + bar('', *([] if home else [HOME.format('Home')]), profile('Instagram')).rstrip('\n'), 1)
+    t = re.sub(r'<section class="talk.*?</section>\n?', '', t, flags=re.S)
+    article = '<section class="src' in t
+    if article:
+        t = t.replace('<section class="src', talk(os.path.dirname(p)) + '<section class="src', 1)
+    t = t.replace('<footer>', bar(' end', *([] if home else [HOME.format('Back to the front page')]), profile('@' + USER), *([] if article else [DM])) + '<footer>', 1)
     open(p, 'w').write(t)
     print('styled', p, s)
