@@ -207,6 +207,9 @@ figcaption{border:0;font:500 12px/1.5 var(--sans);color:var(--soft);padding-top:
 .tohome span{font-size:17px;line-height:.7}
 .tohome:hover{transform:translate(2px,2px);box-shadow:0 1px 0 var(--ink)}
 .tohome:focus-visible{outline:3px solid var(--ink);outline-offset:4px}
-.homebar{padding-top:16px}.homebar.end{padding-top:36px;text-align:center}
-.homebar.end .tohome{background:var(--sc)}
+.homebar{display:flex;align-items:center;gap:14px;padding-top:16px}.homebar .ig{margin-left:auto}
+.homebar.end{padding-top:36px;justify-content:center;flex-wrap:wrap}.homebar.end .ig{margin-left:0}
+.homebar.end .tohome:not(.ig){background:var(--sc)}
+.tohome.ig svg{width:19px;height:19px;flex:none;fill:none;stroke:currentColor;stroke-width:2}.tohome.ig .dot{fill:currentColor;stroke:none}
+.homebar.end .ig{text-transform:none;letter-spacing:.02em;font-size:13.5px}
 @media(prefers-reduced-motion:reduce){.tohome{transition:none}}
