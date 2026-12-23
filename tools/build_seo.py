@@ -117,7 +117,7 @@ for f in files:
             {'@type': 'Article', 'headline': title, 'description': desc, 'inLanguage': 'en',
              'mainEntityOfPage': url, 'image': [SITE + p for p in photos[:2]] or [SITE + image],
              'datePublished': published, 'dateModified': modified,
-             'author': {'@type': 'Organization', 'name': 'KMTW Editors', 'url': SITE + '/'},
+             'author': {'@type': 'Organization', 'name': 'Two Tables Editors', 'url': SITE + '/'},
              'editor': {'@type': 'Person', 'name': 'Madame.K', 'jobTitle': 'Editor-in-Chief'},
              'publisher': org},
             {'@type': 'BreadcrumbList', 'itemListElement': [
@@ -125,7 +125,7 @@ for f in files:
                 for i, (p, n) in enumerate(crumbs, 1)]}]}
     elif path == '/':
         data = {'@context': 'https://schema.org', '@type': 'WebSite', 'name': NAME,
-                'alternateName': 'KMTW', 'url': url, 'inLanguage': 'en'}
+                'alternateName': 'Two Tables', 'url': url, 'inLanguage': 'en'}
     if data:
         tags.append('<script type="application/ld+json">'
                     + json.dumps(data, ensure_ascii=False).replace('<', '\\u003c') + '</script>')

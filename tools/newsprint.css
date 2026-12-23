@@ -28,6 +28,9 @@ header::after{display:none}
 header .wrap{border-bottom:4px double var(--rule);padding-bottom:12px}
 header h1{font:900 clamp(40px,11.5vw,104px)/.92 var(--mast);letter-spacing:-.02em;text-transform:none;color:var(--ink);text-shadow:none;-webkit-text-stroke:0;margin:6px 0 0}
 header h1.s{font-size:clamp(34px,9vw,78px)}
+/* logo (EIC 2026-12-23): one-line newspaper masthead, outlined SVG in images/brand/ */
+.logo{display:block;width:100%;height:auto;margin:0 auto}
+header h1 .logo{max-width:860px;margin-top:14px}.mast .logo{max-width:440px;margin-top:6px}
 header .sub{display:block;font:700 15px/1.4 var(--sans);color:var(--ink);margin:12px 0 0;padding:8px 0 0;border-top:1px solid var(--rule)}
 header .sub::before{display:none}
 header p{font:italic 400 15px/1.4 var(--mast);color:var(--soft);margin:4px 0 0}
