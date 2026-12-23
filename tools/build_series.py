@@ -48,15 +48,15 @@ def page(s):
     ) or '<div class="soon"><b>Coming soon</b>The first story in this series is in the works.</div>'
     return f'''<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{html.escape(name)} — KOREA MEETS THE WORLD</title><meta name="description" content="{html.escape(ko)}">
+<title>{html.escape(name)} | TWO TABLES: Korea &amp; the World</title><meta name="description" content="{html.escape(ko)}">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Nanum+Myeongjo:wght@400;700;800&family=IBM+Plex+Sans+KR:wght@400;500;600&display=swap" rel="stylesheet">
 <style>{CSS}</style></head><body>
-<header><div class="wrap"><div class="crumb"><a href="/">KOREA MEETS THE WORLD</a> · Series</div>
+<header><div class="wrap"><div class="crumb"><a href="/">TWO TABLES: Korea &amp; the World</a> · Series</div>
 <h1 class="s">{html.escape(name)}</h1><div class="sub">{html.escape(ko)}</div></div></header>
 <main class="wrap"><h2 style="margin-top:28px">Series</h2>{ul(slug)}<p class="intro">{html.escape(intro)}</p><p class="ex">Coming up: {html.escape(ex)}</p>
 <h2>Stories</h2>{body}
-</main><footer>KOREA MEETS THE WORLD · Editor-in-Chief Madame.K</footer></body></html>'''
+</main><footer>TWO TABLES: Korea &amp; the World · Editor-in-Chief Madame.K</footer></body></html>'''
 if os.path.isdir('series'): shutil.rmtree('series')
 for s in SERIES:
     os.makedirs(f'series/{s[0]}'); open(f'series/{s[0]}/index.html', 'w').write(page(s))

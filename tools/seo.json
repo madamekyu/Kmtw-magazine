@@ -1,10 +1,10 @@
 {
   "site": "https://kmtw-magazine.vercel.app",
-  "name": "KOREA MEETS THE WORLD",
+  "name": "TWO TABLES: Korea & the World",
   "google_verification": "",
   "pages": {
     "/": {
-      "title": "KOREA MEETS THE WORLD: Korean Food and Its Look-Alikes",
+      "title": "TWO TABLES: Korea & the World | K-Food and Its Look-Alikes",
       "description": "A digital food culture magazine that sets Korean dishes beside their look-alikes around the world: the history, ingredients, techniques and recipes behind them.",
       "image": "/images/share/001-sujebi-gnocchi.jpg"
     },

@@ -9,7 +9,7 @@ css = ':root{--linen:' + linen() + ';--linen-l:' + linen(base=249, amp=.55) + '}
 fonts = '<link id="design-fonts" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,900;1,400;1,900&family=Noto+Serif+KR:wght@400;700;900&family=IBM+Plex+Sans+KR:wght@500;600;700&display=swap" rel="stylesheet">'
 SER = {'same-but-different':'sbd','seasons-and-feasts':'sf','ingredient-and-place':'ip','around-the-home-table':'ht'}
 TICK = ('<div class="tick" aria-hidden="true"><div>' + ''.join(
-    '<span>ONE FOOD</span><i>★</i><span>TWO CULTURES</span><i>★</i><span>A THOUSAND STORIES</span><i>★</i><span>KOREA MEETS THE WORLD</span><i>★</i>'
+    '<span>ONE FOOD</span><i>★</i><span>TWO CULTURES</span><i>★</i><span>A THOUSAND STORIES</span><i>★</i><span>TWO TABLES</span><i>★</i>'
     for _ in range(4)) + '</div></div>')
 # Top bar and end-of-page buttons (EIC 2026-12-22): Home on every page except home, Instagram on every page
 HOME = '<a class="tohome" href="/"><span aria-hidden="true">←</span> {}</a>'
