@@ -37,7 +37,8 @@ for p in pages:
     for pat in (r'<link id="(premium|design)-fonts"[^>]*>\n?', r'<style id="(premium|design)">.*?</style>\n?', r'<div class="tick".*?</div></div>\n?', r'<svg class="ill [^"]*".*?</svg>'):
         t = re.sub(pat, '', t, flags=re.S)
     t = t.replace('</head>', fonts + '\n<style id="design">' + css + '</style>\n</head>', 1)
-    s = next((v for k, v in SER.items() if k in p), 'sbd')
+    m = re.search(r'<header class="mast">.*?href="/series/([^/"]+)/"', t, re.S)  # an article names its series in the masthead
+    s = next((v for k, v in SER.items() if k in (m[1] if m else p)), 'sbd')
     t = re.sub(r'<body[^>]*>', f'<body data-s="{s}">', t, count=1)
     t = re.sub(r'<div class="paper">\n?', '', t); t = t.replace('</div><!--/paper-->\n', '')
     t = re.sub(r'(<body[^>]*>)', r'\1\n<div class="paper">', t, count=1)
