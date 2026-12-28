@@ -5,6 +5,7 @@ const fs = require('fs');
 const SIZE = 360;
 // One entry per food. File name: dough-<food>.png, where <food> is the word used in the article's folder name.
 // shape(p) is a signed distance function in a box of about -1..1, seen from +z; lo/hi are the shadow and light colours.
+// tint (optional) recolours c at surface point p, for browning or herbs.
 const MAGNETS = {
   'dough-sujebi': { lo: [.80, .68, .55], hi: [1, .968, .91], shape: `
 float shape(vec3 p){                        // hand-torn piece: wide, uneven, puffy rim, one thumb dent
@@ -26,6 +27,36 @@ float shape(vec3 p){                       // plump pillow, fork ridges running 
  float ridge=.5+.5*cos(y*24.);
  d+=.050*pow(1.-ridge,1.5)*smoothstep(.80,.45,abs(p.x))*smoothstep(-.05,.2,p.z);
  return d*.6;}` },
+  'dough-gamja-jeon': { lo: [.80, .58, .26], hi: [1, .93, .68], shape: `
+float shape(vec3 p){                       // thin fried cake with a wavy, lacy rim
+ float a=atan(p.y,p.x);
+ float R=.84+.030*sin(a*5.+.4)+.022*sin(a*9.+1.7)+.014*sin(a*17.);
+ vec2 w=vec2(length(p.xy)-R+.13,abs(p.z)-.05);
+ float d=length(max(w,0.))+min(max(w.x,w.y),0.)-.13;
+ d-=.035*(noise(p*vec3(6.,6.,2.)+3.)-.5)*step(0.,p.z);
+ return d*.6;}
+float leaf(vec2 p,vec2 c,float r){p=rot(r)*(p-c);p.y+=.35*p.x*p.x;return length(max(abs(p)-vec2(.12,.012),0.))-.026;}`,
+    tint: `
+ float r=length(p.xy);
+ c=mix(c,c*vec3(.80,.50,.24),smoothstep(.60,.88,r+.16*(noise(p*8.)-.5)));   // browned rim
+ c=mix(c,c*vec3(.90,.70,.42),.55*smoothstep(.55,.75,noise(p*4.5+7.)));      // golden patches
+ float g=min(leaf(p.xy,vec2(-.34,.30),.5),min(leaf(p.xy,vec2(.30,.38),-.7),min(leaf(p.xy,vec2(.42,-.16),1.1),min(leaf(p.xy,vec2(-.05,-.42),-.2),min(leaf(p.xy,vec2(-.46,-.16),1.5),leaf(p.xy,vec2(.02,.04),.25))))));
+ c=mix(vec3(.24,.46,.16),c,smoothstep(-.004,.012,g));                       // garlic chives` },
+  'dough-rosti': { lo: [.62, .36, .12], hi: [1, .82, .42], shape: `
+float strand(vec2 p,float r){p*=rot(r);float y=p.y*8.5+.9*sin(p.x*3.+r*5.);float id=floor(y);float f=fract(y)-.5;
+ float cut=smoothstep(.02,.10,abs(fract(p.x*.9+hash(vec3(id,r,1.)))-.5));return (1.-4.*f*f)*cut*step(.35,hash(vec3(id,r,floor(p.x*.9+hash(vec3(id,r,1.))))));}
+float shreds(vec2 p){return max(max(strand(p,.35),strand(p+.3,1.45)*.92),max(strand(p-.2,2.35)*.96,strand(p+.7,2.95)*.88));}
+float shape(vec3 p){                       // thick round cake of coarse strands
+ float a=atan(p.y,p.x);
+ float R=.84+.018*sin(a*7.)+.022*sin(a*13.+1.)+.012*sin(a*29.);
+ vec2 w=vec2(length(p.xy)-R+.16,abs(p.z)-.12);
+ float d=length(max(w,0.))+min(max(w.x,w.y),0.)-.16;
+ d-=.060*shreds(p.xy)*step(0.,p.z);
+ return d*.42;}`,
+    tint: `
+ float h=shreds(p.xy);
+ c*=mix(vec3(.62,.44,.28),vec3(1.),smoothstep(.05,.75,h));                  // dark gaps between strands
+ c=mix(c,c*vec3(.72,.46,.22),.8*smoothstep(.50,.72,noise(p*3.2+2.)));       // well-browned patches` },
 };
 const FRAG = `precision highp float;
 uniform vec2 res; uniform vec3 lo; uniform vec3 hi;
@@ -48,8 +79,9 @@ vec4 shade(vec2 uv){
  float rim=pow(1.-clamp(n.z,0.,1.),2.5);
  vec3 c=mix(lo,hi,smoothstep(.25,1.,dif))*mix(vec3(.86,.74,.62),vec3(1.),ao);
  c+=vec3(.10,.05,.02)*rim;
- vec3 h=normalize(l+v);
- c+=.42*pow(max(dot(n,h),0.),90.)+.05*pow(max(dot(n,h),0.),14.);
+ //TINT//
+ vec3 h0=normalize(l+v);
+ c+=.42*pow(max(dot(n,h0),0.),90.)+.05*pow(max(dot(n,h0),0.),14.);
  float fl=smoothstep(.70,.80,noise(p*26.))*smoothstep(.2,.9,n.z);c=mix(c,vec3(1.),fl*.22);
  return vec4(min(c,1.),1.);}
 void main(){vec4 s=vec4(0.);
@@ -59,7 +91,7 @@ void main(){vec4 s=vec4(0.);
   const browser = await chromium.launch({ args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader'] });
   const page = await browser.newPage();
   fs.mkdirSync('images/magnets', { recursive: true });
-  for (const [name, { lo, hi, shape }] of Object.entries(MAGNETS)) {
+  for (const [name, { lo, hi, shape, tint = '' }] of Object.entries(MAGNETS)) {
     const url = await page.evaluate(([frag, lo, hi, size]) => {
       const c = document.createElement('canvas'); c.width = c.height = size;
       const g = c.getContext('webgl', { premultipliedAlpha: true, preserveDrawingBuffer: true });
@@ -77,7 +109,7 @@ void main(){vec4 s=vec4(0.);
       g.uniform3fv(g.getUniformLocation(prog, 'lo'), lo); g.uniform3fv(g.getUniformLocation(prog, 'hi'), hi);
       g.drawArrays(g.TRIANGLES, 0, 3);
       return c.toDataURL('image/png');
-    }, [FRAG.replace('//SHAPE//', shape), lo, hi, SIZE]);
+    }, [FRAG.replace('//SHAPE//', shape).replace('//TINT//', tint), lo, hi, SIZE]);
     fs.writeFileSync(`images/magnets/${name}.png`, Buffer.from(url.split(',')[1], 'base64'));
   }
   await browser.close();

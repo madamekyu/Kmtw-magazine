@@ -20,6 +20,17 @@
         "credit": "Photos: 방신애 (CC BY-SA 4.0), Sebastian Coman (Unsplash) · cropped"
       }
     },
+    "/002-gamja-jeon-rosti/": {
+      "title": "Gamja-jeon vs. Rösti: Korean and Swiss Potato Pancakes",
+      "description": "Korean gamja-jeon is grated to a pulp and held by its own starch. Swiss rösti keeps its strands and crisps. Compare their history, with a recipe for each.",
+      "image": "/images/share/002-gamja-jeon-rosti.jpg",
+      "card": {
+        "left": ["/images/KMTW-002_cover-kr.jpg", "Gamja-jeon", "Korea"],
+        "right": ["/images/KMTW-002_cover-ch.jpg", "Rösti", "Switzerland"],
+        "color": "#FF4FA0",
+        "credit": "Photos: Hyeon-Jeong Suk (CC BY 2.0), Madame.K · cropped"
+      }
+    },
     "/series/same-but-different/": {
       "title": "SAME, BUT DIFFERENT: Korean Food vs. Its Look-Alikes",
       "image": "/images/share/001-sujebi-gnocchi.jpg",

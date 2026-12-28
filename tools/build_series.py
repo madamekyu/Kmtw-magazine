@@ -17,7 +17,10 @@ SERIES = [
   'Rice, buckwheat, soybeans, potatoes, local markets',[]),
  ('around-the-home-table','AROUND THE HOME TABLE','Home','Everyday food at home',
   'Not the restaurant table, but the one at home. We look at how everyday meals and family cooking come together.',
-  'Home cooking, dosirak lunchboxes, banchan',[]),
+  'Home cooking, dosirak lunchboxes, banchan',
+  [dict(no='002', url='/002-gamja-jeon-rosti/', title='Grated fine, shredded coarse', foods='Gamja-jeon vs. rösti', countries='Korea × Switzerland', date='December 29, 2026',
+        summary='Gamja-jeon and rösti. Two potato cakes from two home kitchens: one saves the starch, the other crisps the strands.',
+        pair=[('kr', 'Gamja-jeon', 'Korea', 'Three round, pale-gold gamja-jeon overlapping on a dark plate'), ('ch', 'Rösti', 'Switzerland', 'A round rösti on a red plate')])]),
 ]
 home = open('index.html').read()
 CSS = re.search(r'<style>(.*?)</style>', home, re.S).group(1)
