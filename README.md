@@ -10,6 +10,8 @@ Static magazine site (deployed with Vercel).
 
 After adding or editing a page, run `python3 tools/apply_design.py`. It applies the shared design and puts the Home buttons (every page except home) and the Instagram buttons (every page) in place.
 
+The series STREET & TAVERN was called SAME, BUT DIFFERENT until it changed; `vercel.json` sends the old series address to the new one. "SAME, BUT DIFFERENT" stays as the heading of section 2 in every article.
+
 ## Page format (set by the Editor-in-Chief, keep for every article)
 
 - Two photos close together with an even gap, each labelled with dish and country.
