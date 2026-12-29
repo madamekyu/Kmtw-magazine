@@ -1,0 +1,14 @@
+{
+  "redirects": [
+    {
+      "source": "/series/same-but-different",
+      "destination": "/series/street-and-tavern/",
+      "permanent": true
+    },
+    {
+      "source": "/series/same-but-different/",
+      "destination": "/series/street-and-tavern/",
+      "permanent": true
+    }
+  ]
+}

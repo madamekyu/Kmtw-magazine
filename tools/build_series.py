@@ -3,12 +3,10 @@ Each article is a dict in SERIES. The highest number becomes the Latest story on
 Cover photos are read from images/KMTW-<no>_cover-<country code>.jpg (4:5), Korea first."""
 import re, os, html, shutil
 SERIES = [
- ('same-but-different','SAME, BUT DIFFERENT','Compare','K-food and its look-alikes',
-  'We set two look-alike dishes side by side and follow the differences in ingredients, technique, texture and the way they are served. Looking alike is never taken as proof of a shared origin.',
-  'Sujebi vs. gnocchi, mandu vs. ravioli, kimchi vs. sauerkraut',
-  [dict(no='001', url='/001-sujebi-gnocchi/', title='Torn by hand, rolled off a fork', foods='Sujebi vs. potato gnocchi', countries='Korea × Italy', date='December 20, 2026',
-        summary='Sujebi and potato gnocchi. Both are boiled pieces of dough, so why do they end up on such different tables?',
-        pair=[('kr', 'Sujebi', 'Korea', 'A bowl of sujebi'), ('it', 'Gnocchi', 'Italy', 'A bowl of ridged gnocchi')])]),
+ ('street-and-tavern','STREET & TAVERN','Street','Market stalls, night counters',
+  'Markets, street stalls, late-night counters and the plates that arrive with a drink. We set the stall and tavern food of Korea beside that of other countries, and ask who cooked it, who it fed and what was poured alongside.',
+  'Jokbal vs. Schweinshaxe, sundae vs. haggis, hotteok vs. pancakes',
+  []),
  ('seasons-and-feasts','SEASONS & FEASTS','Seasons','Same day, different tables',
   'Christmas, New Year, harvest, midsummer. What do people in Korea and around the world eat at the same time of year? We set the seasonal and holiday tables of different countries side by side.',
   'Christmas food, Seollal vs. New Year dishes around the world, Chuseok and harvest foods, Boknal and summer food',[]),
@@ -20,7 +18,10 @@ SERIES = [
   'Home cooking, dosirak lunchboxes, banchan',
   [dict(no='002', url='/002-gamja-jeon-rosti/', title='Grated fine, shredded coarse', foods='Gamja-jeon vs. rösti', countries='Korea × Switzerland', date='December 29, 2026',
         summary='Gamja-jeon and rösti. Two potato cakes from two home kitchens: one saves the starch, the other crisps the strands.',
-        pair=[('kr', 'Gamja-jeon', 'Korea', 'Three round, pale-gold gamja-jeon overlapping on a dark plate'), ('ch', 'Rösti', 'Switzerland', 'A round rösti on a red plate')])]),
+        pair=[('kr', 'Gamja-jeon', 'Korea', 'Three round, pale-gold gamja-jeon overlapping on a dark plate'), ('ch', 'Rösti', 'Switzerland', 'A round rösti on a red plate')]),
+   dict(no='001', url='/001-sujebi-gnocchi/', title='Torn by hand, rolled off a fork', foods='Sujebi vs. potato gnocchi', countries='Korea × Italy', date='December 20, 2026',
+        summary='Sujebi and potato gnocchi. Both are boiled pieces of dough, so why do they end up on such different tables?',
+        pair=[('kr', 'Sujebi', 'Korea', 'A bowl of sujebi'), ('it', 'Gnocchi', 'Italy', 'A bowl of ridged gnocchi')])]),
 ]
 home = open('index.html').read()
 CSS = re.search(r'<style>(.*?)</style>', home, re.S).group(1)

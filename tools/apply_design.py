@@ -7,7 +7,7 @@ import sys as _s; _s.path.insert(0,'tools')
 from fabric import linen
 css = ':root{--linen:' + linen() + ';--linen-l:' + linen(base=249, amp=.55) + '}\n' + open('tools/newsprint.css').read()
 fonts = '<link id="design-fonts" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,900;1,400;1,900&family=Noto+Serif+KR:wght@400;700;900&family=IBM+Plex+Sans+KR:wght@500;600;700&display=swap" rel="stylesheet">'
-SER = {'same-but-different':'sbd','seasons-and-feasts':'sf','ingredient-and-place':'ip','around-the-home-table':'ht'}
+SER = {'street-and-tavern':'st','seasons-and-feasts':'sf','ingredient-and-place':'ip','around-the-home-table':'ht'}
 TICK = ('<div class="tick" aria-hidden="true"><div>' + ''.join(
     '<span>ONE FOOD</span><i>★</i><span>TWO CULTURES</span><i>★</i><span>A THOUSAND STORIES</span><i>★</i><span>TWO TABLES</span><i>★</i>'
     for _ in range(4)) + '</div></div>')
@@ -38,7 +38,7 @@ for p in pages:
         t = re.sub(pat, '', t, flags=re.S)
     t = t.replace('</head>', fonts + '\n<style id="design">' + css + '</style>\n</head>', 1)
     m = re.search(r'<header class="mast">.*?href="/series/([^/"]+)/"', t, re.S)  # an article names its series in the masthead
-    s = next((v for k, v in SER.items() if k in (m[1] if m else p)), 'sbd')
+    s = next((v for k, v in SER.items() if k in (m[1] if m else p)), 'st')
     t = re.sub(r'<body[^>]*>', f'<body data-s="{s}">', t, count=1)
     t = re.sub(r'<div class="paper">\n?', '', t); t = t.replace('</div><!--/paper-->\n', '')
     t = re.sub(r'(<body[^>]*>)', r'\1\n<div class="paper">', t, count=1)

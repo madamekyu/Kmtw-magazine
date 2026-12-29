@@ -16,7 +16,7 @@
       "card": {
         "left": ["/images/KMTW-001_cover-kr.jpg", "Sujebi", "Korea"],
         "right": ["/images/KMTW-001_cover-it.jpg", "Gnocchi", "Italy"],
-        "color": "#E8412C",
+        "color": "#FF4FA0",
         "credit": "Photos: 방신애 (CC BY-SA 4.0), Sebastian Coman (Unsplash) · cropped"
       }
     },
@@ -31,10 +31,9 @@
         "credit": "Photos: Hyeon-Jeong Suk (CC BY 2.0), Madame.K · cropped"
       }
     },
-    "/series/same-but-different/": {
-      "title": "SAME, BUT DIFFERENT: Korean Food vs. Its Look-Alikes",
-      "image": "/images/share/001-sujebi-gnocchi.jpg",
-      "description": "Two look-alike dishes side by side, one Korean and one from elsewhere. We compare their ingredients, technique, texture and the way they are served."
+    "/series/street-and-tavern/": {
+      "title": "STREET & TAVERN: Market, Stall and Bar Food Compared",
+      "description": "Market food, street snacks and dishes that come with a drink: what stalls and taverns serve in Korea and around the world, set side by side."
     },
     "/series/seasons-and-feasts/": {
       "title": "SEASONS & FEASTS: Holiday Food in Korea and the World",
