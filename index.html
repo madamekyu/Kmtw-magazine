@@ -16,6 +16,9 @@
 <meta property="og:url" content="https://kmtw-magazine.vercel.app/">
 <meta property="og:image" content="https://kmtw-magazine.vercel.app/images/share/001-sujebi-gnocchi.jpg">
 <meta name="twitter:card" content="summary_large_image">
+<link rel="alternate" hreflang="en" href="https://kmtw-magazine.vercel.app/">
+<link rel="alternate" hreflang="ko" href="https://kmtw-magazine.vercel.app/ko/">
+<link rel="alternate" hreflang="x-default" href="https://kmtw-magazine.vercel.app/">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "name": "TWO TABLES: Korea & the World", "alternateName": "Two Tables", "url": "https://kmtw-magazine.vercel.app/", "inLanguage": "en"}</script>
 <!--/seo-->
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -279,7 +282,7 @@ figcaption{border:0;font:500 12px/1.5 var(--sans);color:var(--soft);padding-top:
 /* way back to the front page, on every page except home (EIC 2026-12-22) */
 .tohome{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 15px 0 12px;box-sizing:border-box;background:#fff;color:var(--ink);border:1.5px solid var(--ink);box-shadow:2px 3px 0 var(--ink);
  font:700 12px/1 var(--sans);letter-spacing:.08em;text-transform:uppercase;text-decoration:none;transition:transform .15s,box-shadow .15s}
-.tohome span{font-size:17px;line-height:.7}
+.tohome span[aria-hidden]{font-size:17px;line-height:.7}
 .tohome:hover{transform:translate(2px,2px);box-shadow:0 1px 0 var(--ink)}
 .tohome:focus-visible{outline:3px solid var(--ink);outline-offset:4px}
 .homebar{display:flex;align-items:center;gap:14px;padding-top:16px}.homebar .ig{margin-left:auto}
@@ -299,11 +302,23 @@ figcaption{border:0;font:500 12px/1.5 var(--sans);color:var(--soft);padding-top:
 .ref{font:600 11px/1 var(--sans,sans-serif);vertical-align:super;text-decoration:none;color:var(--soft);padding:4px 2px}
 .ref:hover,.ref:focus-visible{color:var(--ink);text-decoration:underline}
 .src li:target{background:rgba(232,65,44,.12)}
+/* EN | 한국어 switch, top right on every page that exists in both languages (EIC 2026-12-31) */
+.lang{display:inline-flex;flex:none;min-height:44px;box-sizing:border-box;background:#fff;color:var(--ink);border:1.5px solid var(--ink);box-shadow:2px 3px 0 var(--ink);font:700 13px/1 var(--sans)}
+.lang>*{display:inline-flex;align-items:center;justify-content:center;min-width:44px;padding:0 11px;box-sizing:border-box;font-weight:700;text-decoration:none;white-space:nowrap}
+.lang b{background:var(--ink);color:#fff}
+.lang a{transition:background .15s}.lang a:hover{background:var(--sc)}
+.lang a:focus-visible{outline:3px solid var(--ink);outline-offset:4px}
+/* phones: beside a Home button, Instagram shrinks to its icon so the row stays on one line */
+@media(max-width:480px){.homebar:not(.end){gap:10px}.homebar:not(.end):has(.lang) .tohome:not(.ig)~.ig .tx{display:none}.homebar:not(.end):has(.lang) .tohome:not(.ig)~.ig{padding:0;width:44px;justify-content:center}}
+@media(prefers-reduced-motion:reduce){.lang a{transition:none}}
+/* Korean pages: break lines between words, and no slanted Hangul */
+:lang(ko){word-break:keep-all}
+html:lang(ko) header p,html:lang(ko) .lbl i,html:lang(ko) .tag i,html:lang(ko) .last p{font-family:var(--serif)!important;font-style:normal!important}
 </style>
 </head>
 <body data-s="st">
 <div class="paper">
-<nav class="homebar" aria-label="Site links"><a class="tohome ig" href="https://www.instagram.com/madame_k_foodmiles/" target="_blank" rel="noopener" aria-label="Instagram: @madame_k_foodmiles (opens in a new tab)"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle class="dot" cx="17.2" cy="6.8" r="1.2"/></svg>Instagram</a></nav>
+<nav class="homebar" aria-label="Site links"><a class="tohome ig" href="https://www.instagram.com/madame_k_foodmiles/" target="_blank" rel="noopener" aria-label="Instagram: @madame_k_foodmiles (opens in a new tab)"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle class="dot" cx="17.2" cy="6.8" r="1.2"/></svg><span class="tx">Instagram</span></a><span class="lang" role="group" aria-label="Language"><b lang="en" aria-current="true">EN</b><a href="/ko/" lang="ko" hreflang="ko">한국어</a></span></nav>
 <header><div class="wrap">
 <h1><img class="logo" src="/images/brand/two-tables-logo.svg" alt="TWO TABLES: Korea &amp; the World" width="1000" height="198"></h1>
 <div class="sub">K-food and its look-alikes</div>
@@ -320,7 +335,7 @@ figcaption{border:0;font:500 12px/1.5 var(--sans);color:var(--soft);padding-top:
 <h2>Series</h2>
 <ul class="series"><li class=""><a href="/series/street-and-tavern/"><span class="k">Street</span><span class="e">STREET &amp; TAVERN</span><span class="n">Coming soon</span></a></li><li class=""><a href="/series/seasons-and-feasts/"><span class="k">Seasons</span><span class="e">SEASONS &amp; FEASTS</span><span class="n">Coming soon</span></a></li><li class=""><a href="/series/ingredient-and-place/"><span class="k">Ingredient</span><span class="e">INGREDIENT &amp; PLACE</span><span class="n">Coming soon</span></a></li><li class=""><a href="/series/around-the-home-table/"><span class="k">Home</span><span class="e">AROUND THE HOME TABLE</span><span class="n">2 stories</span></a></li></ul>
 </main>
-<nav class="homebar end" aria-label="Page links"><a class="tohome ig" href="https://www.instagram.com/madame_k_foodmiles/" target="_blank" rel="noopener" aria-label="Instagram: @madame_k_foodmiles (opens in a new tab)"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle class="dot" cx="17.2" cy="6.8" r="1.2"/></svg>@madame_k_foodmiles</a><a class="tohome ig" href="https://ig.me/m/madame_k_foodmiles" target="_blank" rel="noopener" aria-label="Send a DM to @madame_k_foodmiles on Instagram (opens in a new tab)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 3 10.5 13.5M21 3l-6.8 18-3.7-7.5L3 9.8z"/></svg>Send a DM</a></nav>
+<nav class="homebar end" aria-label="Page links"><a class="tohome ig" href="https://www.instagram.com/madame_k_foodmiles/" target="_blank" rel="noopener" aria-label="Instagram: @madame_k_foodmiles (opens in a new tab)"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle class="dot" cx="17.2" cy="6.8" r="1.2"/></svg><span class="tx">@madame_k_foodmiles</span></a><a class="tohome ig" href="https://ig.me/m/madame_k_foodmiles" target="_blank" rel="noopener" aria-label="Send a DM to @madame_k_foodmiles on Instagram (opens in a new tab)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 3 10.5 13.5M21 3l-6.8 18-3.7-7.5L3 9.8z"/></svg><span class="tx">Send a DM</span></a></nav>
 <footer>TWO TABLES: Korea &amp; the World · Editor-in-Chief Madame.K</footer>
 </div><!--/paper-->
 </body>

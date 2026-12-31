@@ -17,7 +17,8 @@ CFG = json.load(open('tools/seo.json', encoding='utf-8'))
 SITE, NAME = CFG['site'].rstrip('/'), CFG['name']
 BLOCK = re.compile(r'<!--seo-->.*?<!--/seo-->\n?', re.S)
 MONTHS = 'January February March April May June July August September October November December'.split()
-SECTIONS = ['THE CONNECTION', 'SAME, BUT DIFFERENT', 'THE CULTURAL CONTEXT', 'FROM THE KITCHEN', 'THE LAST BITE']
+SECTIONS = {'en': ['THE CONNECTION', 'SAME, BUT DIFFERENT', 'THE CULTURAL CONTEXT', 'FROM THE KITCHEN', 'THE LAST BITE'],
+            'ko': ['연결점', '닮은 듯 다른', '문화의 배경', '부엌에서', '마지막 한 입']}
 
 
 def text(fragment):
@@ -58,7 +59,11 @@ def first_raw(tag, fragment):
 
 
 def byline_date(page, path):
-    m = re.search(r'(%s) (\d{1,2}), (\d{4})' % '|'.join(MONTHS), first(r'<div class="byline">(.*?)</div>', page))
+    line = first(r'<div class="byline">(.*?)</div>', page)
+    m = re.search(r'(\d{4})년 (\d{1,2})월 (\d{1,2})일', line)  # Korean edition
+    if m:
+        return datetime.date(*map(int, m.groups())).isoformat()
+    m = re.search(r'(%s) (\d{1,2}), (\d{4})' % '|'.join(MONTHS), line)
     if not m:
         sys.exit(f'{path}: no date like "January 5, 2027" in the byline')
     return datetime.date(int(m[3]), MONTHS.index(m[1]) + 1, int(m[2])).isoformat()
@@ -70,16 +75,20 @@ def meta(key, value, attr='property'):
 
 def series_link(page):
     """The series page an article links to in its masthead, as (path, name)."""
-    m = re.search(r'<a class="sbd" href="(/series/[^"]+)">(.*?)</a>', page, re.S)
+    m = re.search(r'<a class="sbd" href="((?:/ko)?/series/[^"]+)">(.*?)</a>', page, re.S)
     return (m[1], text(m[2])) if m else None
 
 
 urls = []
 files = ['index.html'] + sorted(glob.glob('[0-9][0-9][0-9]-*/index.html')) + sorted(glob.glob('series/*/index.html'))
+files += sorted(glob.glob('ko/**/index.html', recursive=True))  # Korean edition, same addresses under /ko/
 for f in files:
     page = BLOCK.sub('', open(f, encoding='utf-8').read())
     path = '/' + f[:-len('index.html')]
-    article = path[1:4].isdigit()
+    lang = 'ko' if path.startswith('/ko/') else 'en'
+    en_path = path[3:] if lang == 'ko' else path
+    other = ('ko' + en_path if lang == 'en' else en_path[1:]) + 'index.html'
+    article = en_path[1:4].isdigit()
     conf = CFG['pages'].get(path, {})
     url = SITE + path
     title = conf.get('title') or first(r'<title>(.*?)</title>', page)
@@ -87,7 +96,7 @@ for f in files:
     desc = conf.get('description') or shorten(
         first(r'<div class="dek">(.*?)</div>', page) or (html.unescape(old[1]) if old else ''))
     photos = re.findall(r'<img src="(/images/[^"]+\.jpg)"', page)
-    image = conf.get('image') or (photos[0] if photos else CFG['pages']['/']['image'])
+    image = conf.get('image') or CFG['pages'].get(en_path, {}).get('image') or (photos[0] if photos else CFG['pages']['/']['image'])
     if not os.path.exists(image[1:]):
         sys.exit(f'{path}: share image {image} does not exist')
 
@@ -99,22 +108,25 @@ for f in files:
         tags.append(meta('google-site-verification', CFG['google_verification'], 'name'))
     tags += [f'<link rel="canonical" href="{url}">',
              meta('og:site_name', NAME), meta('og:type', 'article' if article else 'website'),
-             meta('og:locale', 'en_US'), meta('og:title', title), meta('og:description', desc),
+             meta('og:locale', 'ko_KR' if lang == 'ko' else 'en_US'), meta('og:title', title), meta('og:description', desc),
              meta('og:url', url), meta('og:image', SITE + image),
              meta('twitter:card', 'summary_large_image', 'name')]
+    if os.path.exists(other):  # tell search engines about the other language; English is the default
+        tags += [f'<link rel="alternate" hreflang="{code}" href="{SITE + url_}">' for code, url_ in
+                 (('en', en_path), ('ko', '/ko' + en_path), ('x-default', en_path))]
     modified, data = None, None
     if article:
-        missing = [n for n in SECTIONS if not re.search(r'<div class="kicker"[^>]*><i[^>]*>\d</i>' + n + '</div>', page)]
+        missing = [n for n in SECTIONS[lang] if not re.search(r'<div class="kicker"[^>]*><i[^>]*>\d</i>' + n + '</div>', page)]
         if missing:
             sys.exit(f'{path}: section missing: {", ".join(missing)}. Every article needs all five.')
         check_recipes(page, path)
         published = byline_date(page, path)
-        modified = conf.get('modified', published)
+        modified = conf.get('modified') or CFG['pages'].get(en_path, {}).get('modified', published)
         tags += [meta('article:published_time', published), meta('article:modified_time', modified)]
         org = {'@type': 'Organization', 'name': NAME, 'url': SITE + '/'}
-        crumbs = [('/', NAME)] + [s for s in [series_link(page)] if s] + [(path, first(r'<h1[^>]*>(.*?)</h1>', page))]
+        crumbs = [('/ko/' if lang == 'ko' else '/', NAME)] + [s for s in [series_link(page)] if s] + [(path, first(r'<h1[^>]*>(.*?)</h1>', page))]
         data = {'@context': 'https://schema.org', '@graph': [
-            {'@type': 'Article', 'headline': title, 'description': desc, 'inLanguage': 'en',
+            {'@type': 'Article', 'headline': title, 'description': desc, 'inLanguage': lang,
              'mainEntityOfPage': url, 'image': [SITE + p for p in photos[:2]] or [SITE + image],
              'datePublished': published, 'dateModified': modified,
              'author': {'@type': 'Organization', 'name': 'Two Tables Editors', 'url': SITE + '/'},
@@ -123,9 +135,9 @@ for f in files:
             {'@type': 'BreadcrumbList', 'itemListElement': [
                 {'@type': 'ListItem', 'position': i, 'name': n, 'item': SITE + p}
                 for i, (p, n) in enumerate(crumbs, 1)]}]}
-    elif path == '/':
+    elif en_path == '/':
         data = {'@context': 'https://schema.org', '@type': 'WebSite', 'name': NAME,
-                'alternateName': 'Two Tables', 'url': url, 'inLanguage': 'en'}
+                'alternateName': 'Two Tables', 'url': url, 'inLanguage': lang}
     if data:
         tags.append('<script type="application/ld+json">'
                     + json.dumps(data, ensure_ascii=False).replace('<', '\\u003c') + '</script>')

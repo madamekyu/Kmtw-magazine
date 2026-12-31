@@ -8,6 +8,11 @@
       "description": "A digital food culture magazine that sets Korean dishes beside their look-alikes around the world: the history, ingredients, techniques and recipes behind them.",
       "image": "/images/share/001-sujebi-gnocchi.jpg"
     },
+    "/ko/": {
+      "title": "TWO TABLES: Korea & the World | K-food 닮은꼴은 무엇?",
+      "description": "한국 음식과 세계의 닮은꼴 음식을 나란히 놓고 역사와 재료, 조리법, 레시피까지 비교하는 디지털 음식 문화 매거진.",
+      "image": "/images/share/001-sujebi-gnocchi.jpg"
+    },
     "/001-sujebi-gnocchi/": {
       "title": "Sujebi vs. Gnocchi: Korean and Italian Dough Compared",
       "description": "Korean sujebi and Italian potato gnocchi are both boiled pieces of dough. See how their dough, texture and history differ, with a recipe for each.",
