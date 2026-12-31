@@ -16,9 +16,9 @@ The series STREET & TAVERN was called SAME, BUT DIFFERENT until it changed; `ver
 
 English is the default. The Korean edition mirrors the same addresses under `ko/` (`ko/index.html`, `ko/NNN-slug/index.html`, `ko/series/...`) with `<html lang="ko">`. Podcast and Instagram stay English.
 
-`tools/apply_design.py` puts the EN | 한국어 button on a page only when the same page exists in the other language. Because `ko/index.html` exists, running it adds the button to the home page, so do not merge this before the Korean edition opens.
+`tools/apply_design.py` puts the EN | 한국어 button on a page only when the same page exists in the other language, and `tools/build_seo.py` then links the two for search engines.
 
-Still to do before opening: Korean pages for the articles and series, `ko/` support in `tools/build_series.py` and `tools/build_seo.py` (hreflang, sitemap), and removing `noindex` from `ko/index.html`.
+`tools/build_series.py` does not touch `ko/`. When a new article becomes the Latest story, or its Korean edition opens, update `ko/index.html` by hand (story card, podcast card, story counts). Links to pages without a Korean edition go to the English page and say so.
 
 ## Page format (set by the Editor-in-Chief, keep for every article)
 
