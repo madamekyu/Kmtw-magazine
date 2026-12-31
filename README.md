@@ -20,6 +20,8 @@ English is the default. The Korean edition mirrors the same addresses under `ko/
 
 To open the Korean edition of an article: put the page in `ko/NNN-slug/index.html` (section names as in `SECTIONS` in `tools/build_seo.py`, byline date like `2027년 1월 8일`), add its Korean wording to `KO_ARTICLES` in `tools/build_series.py` and to `tools/seo.json`, then run the three scripts below as usual. A story listed in `KO_ARTICLES` before its Korean page exists links to the English page and says so. The podcast card on `ko/index.html` is edited by hand.
 
+Podcasts keep their English audio in both editions. Korean pages use `media/KMTW-NNN_podcast.ko.mp4` (Korean text on screen), `.ko.vtt` and `-poster.ko.jpg`.
+
 ## Page format (set by the Editor-in-Chief, keep for every article)
 
 - Two photos close together with an even gap, each labelled with dish and country.
