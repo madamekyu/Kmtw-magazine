@@ -51,6 +51,30 @@
     "/series/around-the-home-table/": {
       "title": "AROUND THE HOME TABLE: Everyday Korean and World Cooking",
       "description": "Not the restaurant table, but the one at home: how everyday meals and family cooking come together in Korea and elsewhere."
+    },
+    "/ko/001-sujebi-gnocchi/": {
+      "title": "수제비와 뇨키, 무엇이 닮고 무엇이 다를까",
+      "description": "수제비와 이탈리아 감자 뇨키는 둘 다 삶은 반죽 조각입니다. 반죽과 식감, 역사는 어떻게 다를까요? 두 음식의 레시피도 함께 담았습니다."
+    },
+    "/ko/002-gamja-jeon-rosti/": {
+      "title": "감자전과 뢰스티: 한국과 스위스의 감자 부침",
+      "description": "감자전은 곱게 갈아 전분으로 뭉치고, 스위스 뢰스티는 감자채를 살려 바삭하게 굽습니다. 두 음식의 역사와 레시피를 비교합니다."
+    },
+    "/ko/series/street-and-tavern/": {
+      "title": "길거리·술집: 시장과 노점, 술상의 음식 비교",
+      "description": "시장 음식과 길거리 간식, 술에 곁들이는 요리까지. 한국과 세계의 노점과 술집에서 먹는 음식을 나란히 놓고 비교합니다."
+    },
+    "/ko/series/seasons-and-feasts/": {
+      "title": "시즌·명절: 한국과 세계의 명절 음식",
+      "description": "크리스마스, 새해, 추수철, 한여름. 같은 시기에 한국과 세계 사람들이 먹는 음식을 나란히 놓고 비교합니다."
+    },
+    "/ko/series/ingredient-and-place/": {
+      "title": "재료·지역: 한 가지 재료, 여러 문화",
+      "description": "쌀, 콩, 감자, 메밀. 한 가지 재료가 자라는 땅을 따라가며 농사와 기후, 시장이 만든 지역의 맛을 살펴봅니다."
+    },
+    "/ko/series/around-the-home-table/": {
+      "title": "집밥: 한국과 세계의 매일 먹는 음식",
+      "description": "식당이 아니라 집의 식탁. 한국과 세계의 매일 끼니와 가족의 요리가 어떻게 차려지는지 들여다봅니다."
     }
   }
 }
