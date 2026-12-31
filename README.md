@@ -18,7 +18,7 @@ English is the default. The Korean edition mirrors the same addresses under `ko/
 
 `tools/apply_design.py` puts the EN | 한국어 button on a page only when the same page exists in the other language, and `tools/build_seo.py` then links the two for search engines.
 
-`tools/build_series.py` does not touch `ko/`. When a new article becomes the Latest story, or its Korean edition opens, update `ko/index.html` by hand (story card, podcast card, story counts). Links to pages without a Korean edition go to the English page and say so.
+To open the Korean edition of an article: put the page in `ko/NNN-slug/index.html` (section names as in `SECTIONS` in `tools/build_seo.py`, byline date like `2027년 1월 8일`), add its Korean wording to `KO_ARTICLES` in `tools/build_series.py` and to `tools/seo.json`, then run the three scripts below as usual. A story listed in `KO_ARTICLES` before its Korean page exists links to the English page and says so. The podcast card on `ko/index.html` is edited by hand.
 
 ## Page format (set by the Editor-in-Chief, keep for every article)
 
