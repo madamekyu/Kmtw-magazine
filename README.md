@@ -12,6 +12,14 @@ After adding or editing a page, run `python3 tools/apply_design.py`. It applies 
 
 The series STREET & TAVERN was called SAME, BUT DIFFERENT until it changed; `vercel.json` sends the old series address to the new one. "SAME, BUT DIFFERENT" stays as the heading of section 2 in every article.
 
+## Two languages (decided December 31, 2026)
+
+English is the default. The Korean edition mirrors the same addresses under `ko/` (`ko/index.html`, `ko/NNN-slug/index.html`, `ko/series/...`) with `<html lang="ko">`. Podcast and Instagram stay English.
+
+`tools/apply_design.py` puts the EN | 한국어 button on a page only when the same page exists in the other language. Because `ko/index.html` exists, running it adds the button to the home page, so do not merge this before the Korean edition opens.
+
+Still to do before opening: Korean pages for the articles and series, `ko/` support in `tools/build_series.py` and `tools/build_seo.py` (hreflang, sitemap), and removing `noindex` from `ko/index.html`.
+
 ## Page format (set by the Editor-in-Chief, keep for every article)
 
 - Two photos close together with an even gap, each labelled with dish and country.

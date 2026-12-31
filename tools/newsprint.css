@@ -212,7 +212,7 @@ figcaption{border:0;font:500 12px/1.5 var(--sans);color:var(--soft);padding-top:
 /* way back to the front page, on every page except home (EIC 2026-12-22) */
 .tohome{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 15px 0 12px;box-sizing:border-box;background:#fff;color:var(--ink);border:1.5px solid var(--ink);box-shadow:2px 3px 0 var(--ink);
  font:700 12px/1 var(--sans);letter-spacing:.08em;text-transform:uppercase;text-decoration:none;transition:transform .15s,box-shadow .15s}
-.tohome span{font-size:17px;line-height:.7}
+.tohome span[aria-hidden]{font-size:17px;line-height:.7}
 .tohome:hover{transform:translate(2px,2px);box-shadow:0 1px 0 var(--ink)}
 .tohome:focus-visible{outline:3px solid var(--ink);outline-offset:4px}
 .homebar{display:flex;align-items:center;gap:14px;padding-top:16px}.homebar .ig{margin-left:auto}
@@ -232,3 +232,15 @@ figcaption{border:0;font:500 12px/1.5 var(--sans);color:var(--soft);padding-top:
 .ref{font:600 11px/1 var(--sans,sans-serif);vertical-align:super;text-decoration:none;color:var(--soft);padding:4px 2px}
 .ref:hover,.ref:focus-visible{color:var(--ink);text-decoration:underline}
 .src li:target{background:rgba(232,65,44,.12)}
+/* EN | 한국어 switch, top right on every page that exists in both languages (EIC 2026-12-31) */
+.lang{display:inline-flex;flex:none;min-height:44px;box-sizing:border-box;background:#fff;color:var(--ink);border:1.5px solid var(--ink);box-shadow:2px 3px 0 var(--ink);font:700 13px/1 var(--sans)}
+.lang>*{display:inline-flex;align-items:center;justify-content:center;min-width:44px;padding:0 11px;box-sizing:border-box;font-weight:700;text-decoration:none;white-space:nowrap}
+.lang b{background:var(--ink);color:#fff}
+.lang a{transition:background .15s}.lang a:hover{background:var(--sc)}
+.lang a:focus-visible{outline:3px solid var(--ink);outline-offset:4px}
+/* phones: beside a Home button, Instagram shrinks to its icon so the row stays on one line */
+@media(max-width:480px){.homebar:not(.end){gap:10px}.homebar:not(.end):has(.lang) .tohome:not(.ig)~.ig .tx{display:none}.homebar:not(.end):has(.lang) .tohome:not(.ig)~.ig{padding:0;width:44px;justify-content:center}}
+@media(prefers-reduced-motion:reduce){.lang a{transition:none}}
+/* Korean pages: break lines between words, and no slanted Hangul */
+:lang(ko){word-break:keep-all}
+html:lang(ko) header p,html:lang(ko) .lbl i,html:lang(ko) .tag i,html:lang(ko) .last p{font-family:var(--serif)!important;font-style:normal!important}
