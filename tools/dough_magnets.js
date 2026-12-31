@@ -57,6 +57,41 @@ float shape(vec3 p){                       // thick round cake of coarse strands
  float h=shreds(p.xy);
  c*=mix(vec3(.62,.44,.28),vec3(1.),smoothstep(.05,.75,h));                  // dark gaps between strands
  c=mix(c,c*vec3(.72,.46,.22),.8*smoothstep(.50,.72,noise(p*3.2+2.)));       // well-browned patches` },
+  'dough-yukgaejang': { lo: [.55, .10, .05], hi: [1, .42, .26], shape: `
+float bar(vec2 p,vec2 c,float r,vec2 b){p=rot(r)*(p-c);p.y+=.5*p.x*p.x;return length(max(abs(p)-b,0.))-.035;}
+float onion(vec2 p){return min(bar(p,vec2(-.26,.26),.5,vec2(.20,.035)),min(bar(p,vec2(.28,.20),-.6,vec2(.20,.035)),min(bar(p,vec2(-.02,-.36),.1,vec2(.20,.035)),bar(p,vec2(-.40,-.12),1.4,vec2(.14,.03)))));}
+float beef(vec2 p){return min(bar(p,vec2(-.02,.02),.25,vec2(.24,.018)),min(bar(p,vec2(.05,-.12),-.1,vec2(.22,.018)),min(bar(p,vec2(.34,-.12),1.0,vec2(.16,.018)),bar(p,vec2(.02,.40),-.1,vec2(.16,.018)))));}
+float shape(vec3 p){                       // round black earthen bowl from above, brim-full of red soup
+ float r=length(p.xy);
+ float rimd=length(vec2(r-.80,p.z-.10))-.135;
+ float body=length(max(vec2(r-.74,abs(p.z+.06)-.10),0.))-.07;
+ float d=smin(rimd,body,.05);
+ float top=smoothstep(.05,-.03,min(onion(p.xy),beef(p.xy)))*step(0.,p.z);
+ return (d-.055*top)*.5;}`,
+    tint: `
+ float r=length(p.xy); float gl=mix(.55,1.,smoothstep(.2,1.,dif));
+ c=mix(c,vec3(1.,.50,.16),.55*smoothstep(.62,.72,noise(p*7.+4.))*step(r,.66));   // chili oil
+ c=mix(vec3(.60,.36,.22)*gl,c,smoothstep(-.005,.012,beef(p.xy)));
+ c=mix(mix(vec3(.93,.97,.78),vec3(.30,.60,.20),smoothstep(-.3,.25,p.x+p.y*.4))*gl,c,smoothstep(-.005,.012,onion(p.xy)));
+ c=mix(c,vec3(.20,.17,.16)*(.5+.8*dif),smoothstep(.665,.685,r));                 // dark glazed rim` },
+  'dough-goulash': { lo: [.56, .13, .04], hi: [1, .47, .20], shape: `
+float cube(vec2 p,vec2 c,float r,float b){p=rot(r)*(p-c);return length(max(abs(p)-b,0.))-.05;}
+float spud(vec2 p){return min(cube(p,vec2(-.26,.10),.4,.10),min(cube(p,vec2(.20,-.32),.9,.09),cube(p,vec2(.30,.20),.2,.09)));}
+float meat(vec2 p){return min(cube(p,vec2(.02,.24),.7,.09),min(cube(p,vec2(-.18,-.28),.2,.10),cube(p,vec2(.10,-.05),1.1,.07)));}
+float shape(vec3 p){                       // herdsman's kettle from above: wide rim, two lugs, thick red soup
+ p.y+=.02; float r=length(p.xy);
+ float d=length(vec2(r-.74,p.z-.10))-.115;
+ d=smin(d,length(max(vec2(r-.68,abs(p.z+.06)-.10),0.))-.07,.05);
+ vec2 q=vec2(abs(p.x)-.90,p.y); d=smin(d,length(vec2(length(q)-.085,p.z-.10))-.045,.03);
+ float top=smoothstep(.05,-.04,min(spud(p.xy),meat(p.xy)))*step(0.,p.z);
+ return (d-.085*top)*.5;}`,
+    tint: `
+ vec2 s=p.xy+vec2(0.,.02); float r=length(s); float gl=mix(.6,1.,smoothstep(.2,1.,dif));
+ c=mix(c,vec3(1.,.60,.18),.5*smoothstep(.62,.72,noise(p*6.+9.))*step(r,.6));
+ c=mix(vec3(.50,.25,.13)*gl,c,smoothstep(-.005,.012,meat(s)));
+ c=mix(vec3(1.,.84,.44)*gl,c,smoothstep(-.005,.012,spud(s)));
+ float g=smoothstep(.75,.78,noise(p*vec3(15.,15.,1.)+2.))*step(r,.56); c=mix(c,vec3(.25,.50,.16),g);   // parsley
+ c=mix(c,vec3(.97,.95,.90)*(.45+.6*dif),smoothstep(.615,.635,r));                // cream enamel` },
 };
 const FRAG = `precision highp float;
 uniform vec2 res; uniform vec3 lo; uniform vec3 hi;
